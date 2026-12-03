@@ -83,7 +83,7 @@ I have written user's guides to some of my papers that you can [check out here](
 
 <div class="pub-list"> -->
 
-<div class="section-card section-card--center"><h2>Notes</h2></div>
+<div class="section-card"><h2>Notes</h2></div>
 {% include notes.html %}
 
 <!-- <details>
@@ -115,7 +115,7 @@ I have written user's guides to some of my papers that you can [check out here](
 
 <!-- <h2>Selected recent talks</h2> -->
 
-<div class="section-card section-card--center"><h2>Selected recent talks</h2></div>
+<div class="section-card"><h2>Selected recent talks</h2></div>
 {% include talks_list.html %}
 
 <!-- * *C-motivic periodic self-maps*, [AMS Western Sectional](https://www.ams.org/meetings/sectional/2335_program_ss10.html#title), November 2026

@@ -115,4 +115,7 @@
   &.is-active { color: #fff; background: $card-black; border-color: $card-black; }
 }
 
-.pub__title a { color: $card-black; }
+// .pub__title a { color: $card-black; }
+
+.pubs--notes .pub__title a,
+.pubs--notes .pub__abstract a { color: $link-color; }

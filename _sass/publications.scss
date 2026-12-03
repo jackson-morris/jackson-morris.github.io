@@ -100,7 +100,12 @@
   border: 1px solid rgba(128, 128, 128, 0.4);
   border-radius: 10px;
 
-  h2 { margin: 0; padding: 0; border: 0; }   /* cancels .page__content h2 rule */
+    h2 {
+    margin: 0; padding: 0; border: 0;     /* cancels .page__content h2 rule */
+    font-family: $heading-font;
+    font-weight: 900;
+    font-style: italic;
+  }
 }
 .section-card--center { justify-content: center; text-align: center; }
 

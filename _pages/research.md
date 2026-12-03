@@ -77,8 +77,13 @@ I have written user's guides to some of my papers that you can [check out here](
 <div class="pub-list">
 
 <details>
+<summary><strong><a href="/files/HopfRings.pdf" style="color:#2D2F92">Hopf rings in topology</a></strong></summary>
+<p class="pub-desc">Expanded set of notes for a talk given in a learning seminar on Bachmann--Hopkins.</p>
+</details>
+
+<details>
 <summary><strong><a href="/files/Higher_Real_K_theories__Redshift__and_Blueshift.pdf" style="color:#2D2F92">Higher Real K-theory, redshift, and blueshift</a></strong></summary>
-<p class="pub-desc">Expanded set of notes for DUBTOP seminar talk.</em></p>
+<p class="pub-desc">Expanded set of notes for DUBTOP seminar talk.</p>
 </details>
 
 <details>

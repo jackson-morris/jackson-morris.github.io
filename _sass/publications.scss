@@ -124,3 +124,6 @@
 
 .pubs--notes .pub__title a,
 .pubs--notes .pub__abstract a { color: $link-color; }
+
+
+.pub[hidden] { display: none; }

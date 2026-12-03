@@ -2,7 +2,11 @@
 # Fields: title, venue, url (optional link on the venue), date, links (optional: label + url).
 # Newest first.
 
-- title: C-motivic periodic self-maps
+- title: Hopf rings, in topology
+  venue: SLMath Learning seminar on Bachmann-Hopkins
+  date: December 2026
+
+- title: $\mathbb{C}$-motivic periodic self-maps
   venue: AMS Western Sectional
   url: https://www.ams.org/meetings/sectional/2335_program_ss10.html#title
   date: November 2026
@@ -12,7 +16,7 @@
   url: https://www.slmath.org/workshops/1183
   date: October 2026
 
-- title: C-motivic periodic self-maps
+- title: $\mathbb{C}$-motivic periodic self-maps
   venue: eCHT Research Seminar
   url: https://echtorc.github.io/research-seminar/
   date: September 2026

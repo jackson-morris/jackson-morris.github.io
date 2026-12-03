@@ -1,0 +1,63 @@
+# Selected recent talks shown as cards on the Research page (_includes/talks_list.html).
+# Fields: title, venue, url (optional link on the venue), date, links (optional: label + url).
+# Newest first.
+
+- title: C-motivic periodic self-maps
+  venue: AMS Western Sectional
+  url: https://www.ams.org/meetings/sectional/2335_program_ss10.html#title
+  date: November 2026
+
+- title: Motivic K-theory cooperations over the rationals
+  venue: "Motivic Homotopy Theory: Connections and Applications"
+  url: https://www.slmath.org/workshops/1183
+  date: October 2026
+
+- title: C-motivic periodic self-maps
+  venue: eCHT Research Seminar
+  url: https://echtorc.github.io/research-seminar/
+  date: September 2026
+
+- title: C-motivic periodic self-maps
+  venue: NMSU Topology Seminar
+  date: September 2026
+
+- title: Higher Witt K-theories
+  venue: YTM
+  url: https://www.math.ku.dk/english/calendar/events/ytm26/
+  date: June 2026
+
+- title: Higher Witt K-theories
+  venue: Cascade Topology Seminar
+  url: https://sites.google.com/view/cascadetopologyseminar/cts_spring26
+  date: May 2026
+  links:
+    - label: Slides
+      url: /files/CASCADE2026.pdf
+
+- title: Splittings and periodicity in motivic homotopy theory
+  venue: University of Washington Topology Seminar
+  date: February 2026
+
+- title: Cooperations in motivic homotopy theory
+  venue: JMM
+  url: https://meetings.ams.org/math/jmm2026/meetingapp.cgi/Session/13257
+  date: January 2026
+  links:
+    - label: Slides
+      url: "/files/JMM%202025%20-%20cooperations%20in%20motivic%20homotopy%20theory%20SHORT.pdf"
+
+- title: Splittings and cooperations in motivic homotopy theory
+  venue: University of Virginia Topology Seminar
+  date: November 2025
+
+- title: Splittings and cooperations in motivic homotopy theory
+  venue: University of Kentucky Topology Seminar
+  date: November 2025
+
+- title: Splittings and cooperations in motivic homotopy theory
+  venue: Duke University Geometry and Topology Seminar
+  date: October 2025
+
+- title: Splittings of truncated motivic Brown-Peterson cooperations algebras
+  venue: University of Colorado Boulder Homotopy Theory Seminar
+  date: September 2025

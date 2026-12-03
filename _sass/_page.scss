@@ -34,13 +34,26 @@
   }
 }
 
-.page__title {
-  margin-top: 0;
-  line-height: 1;
+// .page__title {
+//   margin-top: 0;
+//   line-height: 1;
 
-  & + .page__meta {
-    margin-top: -0.5em;
-  }
+//   & + .page__meta {
+//     margin-top: -0.5em;
+//   }
+// }
+
+.page__title {
+  display: inline-block;            /* card hugs the text, not full width */
+  margin: 0 0 0.6em;
+  padding: 0.25em 0.7em;
+  line-height: 1.2;
+  font-size: $type-size-3 * 1.5;    /* 1.5x the current size */
+  background: $card-tint;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 10px;
+
+  & + .page__meta { margin-top: -0.5em; }
 }
 
 .page__lead {

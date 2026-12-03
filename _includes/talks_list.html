@@ -1,0 +1,12 @@
+<div class="pubs">
+{% for t in site.data.talks %}
+<article class="pub">
+<h3 class="pub__title">{{ t.title }}</h3>
+<p class="pub__meta">
+<span>{% if t.url %}<a href="{{ t.url }}">{{ t.venue }}</a>{% else %}{{ t.venue }}{% endif %}</span>
+<span>{{ t.date }}</span>
+{% for l in t.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+</p>
+</article>
+{% endfor %}
+</div>

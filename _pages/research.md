@@ -16,7 +16,14 @@ My research interests are in homotopy theory and the tools I use are often compu
 I have written user's guides to some of my papers that you can [check out here](usersguides.md).
 
 
-## Preprints/publications
+<div class="section-card">
+  <h2>Preprints/publications</h2>
+  <div class="pub-filter" role="group" aria-label="Filter research">
+    <button type="button" class="pub-filter__btn is-active" data-filter="all">All</button>
+    <button type="button" class="pub-filter__btn" data-filter="published">Published</button>
+    <button type="button" class="pub-filter__btn" data-filter="preprint">Preprints</button>
+  </div>
+</div>
 
 {% include publications.html %}
 
@@ -72,9 +79,12 @@ I have written user's guides to some of my papers that you can [check out here](
 
 </div> -->
 
-## Notes
+<!-- ## Notes
 
-<div class="pub-list">
+<div class="pub-list"> -->
+
+<div class="section-card section-card--center"><h2>Notes</h2></div>
+{% include notes.html %}
 
 <details>
 <summary><strong><a href="/files/HopfRings.pdf" style="color:#2D2F92">Hopf rings in topology</a></strong></summary>
@@ -103,7 +113,10 @@ I have written user's guides to some of my papers that you can [check out here](
 
 </div>
 
-<h2>Selected recent talks</h2>
+<!-- <h2>Selected recent talks</h2> -->
+
+<div class="section-card section-card--center"><h2>Selected recent talks</h2></div>
+{% include talks_list.html %}
 
 * *C-motivic periodic self-maps*, [AMS Western Sectional](https://www.ams.org/meetings/sectional/2335_program_ss10.html#title), November 2026
 * *Motivic K-theory cooperations over the rationals*, [Motivic Homotopy Theory: Connections and Applications](https://www.slmath.org/workshops/1183), October 2026
@@ -122,6 +135,18 @@ I have written user's guides to some of my papers that you can [check out here](
 
 [<span style="color:#2D2F92">Keita Allen</span>](https://ktallen.github.io/), [<span style="color:#2D2F92">Francis Baer</span>](https://jfbaer.github.io/), [Julie Bannwart](https://juliebannwart.com/), [Thomas Brazelton](https://tbrazel.github.io/), [<span style="color:#2D2F92">Maxine Calle</span>](https://maxinecalle.github.io/), [<span style="color:#2D2F92">Preston Cranford</span>](https://prestoncranford.github.io/), [<span style="color:#2D2F92">Natasha Crepeau</span>](https://sites.google.com/view/natasha-crepeau-math/home), [Luca De Paulis](https://expertise.unimi.it/individual?uri=http%3A%2F%2Firises.unimi.it%2Fresource%2Fperson%2F254594), <span style="color:#ac084a">Konstantin Emming</span>, [Andrea Figini](https://www.uni-osnabrueck.de/fb6/mathematik/forschung/ag-topologie-und-geometrie/figini-andrea), [Sebastian Gant](https://sites.google.com/view/wsganthomepage/home), [Marco Giustetto](https://unipd.academia.edu/MarcoGiustetto), [Bert Guillou](https://www.ms.uky.edu/~guillou/), [Manyi Guo](https://math.washington.edu/people/manyi-guo), [<span style = "color:#2D2F92">Liam Keenan</span>](https://sites.google.com/view/liam-keenan/home), [<span style = "color:#2D2F92">Jesse Keyes</span>](https://sites.google.com/view/jkeyes/bio), [<span style="color:#2D2F92">Klaus Mattis</span>](https://klaus-mattis.com/), [<span style="color:#2D2F92">Juan Moreno</span>](https://sites.google.com/view/jcmda?usp=sharing), [<span style="color:#2D2F92">Matthew Niemiro</span>](https://www.freeloop.space/), [<span style="color:#2D2F92">Nelson Niu</span>](https://nelsonniu.com/), [<span style="color:#2D2F92">Morgan Opie</span>](https://mpopie.github.io/), [Kyle Ormsby](https://e-infinity.space/), [Sarah Petersen](https://sites.google.com/view/sarahpetersen/home), [<span style="color:#2D2F92">Lucas Piessevaux</span>](https://lucas-piessevaux.github.io/), [<span style = "color:#2D2F92">Azélie Picot</span>](https://azeliepicot.github.io/), [<span style="color:#2D2F92">Prerna</span>](https://sites.google.com/view/prernadhankhar-mathematics/bio), [J.D. Quigley](https://quigleyjd.github.io/), [<span style="color:#2D2F92">Ryan Quinn</span>](https://ryquinn.github.io/), [<span style="color:#2D2F92">Jay Reiter</span>](https://jay-reiter.github.io/), [<span style="color:#2D2F92">Dominik Schrimpel</span>](https://www.math.univ-paris13.fr/~schrimpel/), [<span style="color:#2D2F92">Brian Shin</span>](https://www.brian-shin.com/about), [Liz Tatum](https://www.sas.rochester.edu/mth/people/faculty/tatum-elizabeth/index.html), [<span style="color:#2D2F92">Alexander Wang</span>](https://sites.math.washington.edu/~awaw/), [Alex Waugh](https://sites.google.com/view/alex-waugh), [<span style="color:#2D2F92">Lucas Williams</span>](https://lucas-williams.my.canva.site/), [Albert Yang](https://kclo3-naoh.github.io/), [<span style="color:#2D2F92">Qi Zhu</span>](https://qizhumath.wixsite.com/math), [Paul Arne Østvær](https://sites.google.com/view/oestvaer)
 
-| ![coolchart](/images/coolchart.png) |
+<!-- | ![coolchart](/images/coolchart.png) |
 | :--: |
-| The ring of cooperations $\pi_{**}(\text{kq} \otimes \text{kq})$ over $\mathbb{F}_3$. |
+| The ring of cooperations $\pi_{**}(\text{kq} \otimes \text{kq})$ over $\mathbb{F}_3$. | -->
+
+<script>
+document.querySelectorAll('.pub-filter__btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.pub-filter__btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+    var f = btn.dataset.filter;
+    document.querySelectorAll('#pubs .pub').forEach(function (p) {
+      p.hidden = !(f === 'all' || p.dataset.group === f);
+    });
+  });
+});
+</script>

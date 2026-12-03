@@ -111,6 +111,8 @@ $link-color                 : $info-color;
 $link-color-hover           : mix(#000, $link-color, 25%);
 $link-color-visited         : mix(#fff, $link-color, 25%);
 $masthead-link-color        : $primary-color;
+$card-tint : mix(#fff, $link-color, 88%);   /* pale version of the link color */
+$card-black : #000;                        /* selected-button blue */
 $masthead-link-color-hover  : mix(#000, $primary-color, 25%);
 
 

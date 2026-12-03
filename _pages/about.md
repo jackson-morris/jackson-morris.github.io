@@ -1,7 +1,7 @@
 ---
 permalink: /
 layout: archive
-title: "Jackson Morris"
+title: "JACKSON MORRIS"
 author_profile: true
 redirect_from: 
   - /about/

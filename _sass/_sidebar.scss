@@ -124,8 +124,10 @@
   }
 }
 .sidebar .author__name {
-  font-family: $sans-serif;
-  font-size: $type-size-5;
+  font-family: "Computer Modern Serif", "Latin Modern Roman", Georgia, serif;
+  font-weight: bold;
+  color: #000;
+  font-size: $type-size-4;   // 1.25em (~20px), up from 1em (~16px)
 }
 
 .sidebar .author__desktop {

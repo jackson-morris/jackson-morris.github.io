@@ -86,7 +86,7 @@ I have written user's guides to some of my papers that you can [check out here](
 <div class="section-card section-card--center"><h2>Notes</h2></div>
 {% include notes.html %}
 
-<details>
+<!-- <details>
 <summary><strong><a href="/files/HopfRings.pdf" style="color:#2D2F92">Hopf rings in topology</a></strong></summary>
 <p class="pub-desc">Expanded set of notes for a talk given in a learning seminar on Bachmann--Hopkins.</p>
 </details>
@@ -109,16 +109,16 @@ I have written user's guides to some of my papers that you can [check out here](
 <details>
 <summary><strong><a href="/files/The_Adams_spectral_sequence_and_Hopf_algebroids%20(2).pdf" style="color:#2D2F92">The Adams spectral sequence and Hopf algebroids</a></strong></summary>
 <p class="pub-desc">Notes for a talk in the <a href="https://sites.google.com/view/jay-reiter/dubtop-fall-2025?authuser=0">DUBTOP seminar</a>.</p>
-</details>
+</details> -->
 
-</div>
+<!-- </div> -->
 
 <!-- <h2>Selected recent talks</h2> -->
 
 <div class="section-card section-card--center"><h2>Selected recent talks</h2></div>
 {% include talks_list.html %}
 
-* *C-motivic periodic self-maps*, [AMS Western Sectional](https://www.ams.org/meetings/sectional/2335_program_ss10.html#title), November 2026
+<!-- * *C-motivic periodic self-maps*, [AMS Western Sectional](https://www.ams.org/meetings/sectional/2335_program_ss10.html#title), November 2026
 * *Motivic K-theory cooperations over the rationals*, [Motivic Homotopy Theory: Connections and Applications](https://www.slmath.org/workshops/1183), October 2026
 * *C-motivic periodic self-maps*, [eCHT Research Seminar](https://echtorc.github.io/research-seminar/), September 2026
 * *C-motivic periodic self-maps*, NMSU Topology Seminar, September 2026
@@ -129,7 +129,7 @@ I have written user's guides to some of my papers that you can [check out here](
 * *Splittings and cooperations in motivic homotopy theory*, University of Virginia Topology Seminar, November 2025
 * *Splittings and cooperations in motivic homotopy theory*, University of Kentucky Topology Seminar, November 2025
 * *Splittings and cooperations in motivic homotopy theory*, Duke University Geometry and Topology Seminar, October 2025
-* *Splittings of truncated motivic Brown-Peterson cooperations algebras*, University of Colorado Boulder Homotopy Theory Seminar, September 2025
+* *Splittings of truncated motivic Brown-Peterson cooperations algebras*, University of Colorado Boulder Homotopy Theory Seminar, September 2025 -->
 
 <h2><span style="color:#2D2F92">Friends</span> and <span style="color:#ac084a">Collaborators</span></h2>
 

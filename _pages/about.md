@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-<img class="profile-photo" src="/images/profile_photo_11_30.jpg" alt="Jackson Morris">
+<img class="profile-photo" src="/images/profile-photo-cropped_12_4_26.jpg" alt="Jackson Morris">
 
 I am a postdoc at SLMath for the program ["Motivic Homotopy Theory: Connections and Applications"](https://www.slmath.org/programs/384). Starting in January 2027, I will be a postdoc at Vanderbilt University. I received my Ph.D. in 2026 from the University of Washington, where my advisors were [Kyle Ormsby](https://kyleormsby.github.io/) and [John Palmieri](https://sites.math.washington.edu//~palmieri/).
 

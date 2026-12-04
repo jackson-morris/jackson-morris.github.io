@@ -16,11 +16,16 @@
   }
 }
 
+// .page {
+//   @include breakpoint($large) {
+//     @include span(10 of 12 last);
+//     @include prefix(0.5 of 12);
+//     @include suffix(2 of 12);
+//   }
+
 .page {
   @include breakpoint($large) {
-    @include span(10 of 12 last);
-    @include prefix(0.5 of 12);
-    @include suffix(2 of 12);
+    @include span(12 of 12 last);
   }
 
   .page__inner-wrap {
@@ -425,4 +430,20 @@
   margin-bottom: 10px;
   font-size: $type-size-6;
   text-transform: uppercase;
+}
+
+.profile-photo {
+  float: left;
+  width: 200px;
+  max-width: 40%;
+  margin: 0.25em 1.5em 1em 0;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 12px;
+
+  @media (max-width: 600px) {
+    float: none;
+    display: block;
+    max-width: 60%;
+    margin: 0 auto 1rem;
+  }
 }

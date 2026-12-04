@@ -8,18 +8,18 @@ redirect_from:
   - /about.html
 ---
 
-<img class="profile-photo" src="/images/profile-photo-cropped_12_4_26.jpg" alt="Jackson Morris">
+<div class="about-intro">
+<div class="about-intro__photo"><img src="/images/profile-photo-cropped_12_4_26.jpg" alt="Jackson Morris"></div>
+<div class="about-intro__text" markdown="1">
 
 I am a postdoc at SLMath for the program ["Motivic Homotopy Theory: Connections and Applications"](https://www.slmath.org/programs/384). Starting in January 2027, I will be a postdoc at Vanderbilt University. I received my Ph.D. in 2026 from the University of Washington, where my advisors were [Kyle Ormsby](https://kyleormsby.github.io/) and [John Palmieri](https://sites.math.washington.edu//~palmieri/).
 
 My [research interests](research.md) are in motivic and chromatic homotopy theory. I am generally interested in periodicity in all flavors of stable homotopy theory.
 
-<!-- I received my BS from the University of Kentucky in December 2020 and my Master's from UW in June 2023.  -->
-
 [Here is my CV](/files/CV.pdf) (updated November 2026). I can be contacted at jacksonmorris1999 at gmail dot com.
 
-
-<div style="clear: both;"></div>
+</div>
+</div>
 
 <iframe src="/_pages/SSViz/Adams_classical_E2_Einfty.html" width="100%" height="1150" style="border:none;"></iframe>
 

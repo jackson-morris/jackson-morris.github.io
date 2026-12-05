@@ -2,8 +2,9 @@
 # Fields: title, venue, url (optional link on the venue), date, links (optional: label + url).
 # Newest first.
 
-- title: Hopf rings, in topology
+- title: Hopf rings in topology
   venue: SLMath Learning seminar on Bachmann-Hopkins
+  url: https://www.slmath.org/video-details/29660/40388
   date: December 2026
 
 - title: $\mathbb{C}$-motivic periodic self-maps
@@ -21,7 +22,7 @@
   url: https://echtorc.github.io/research-seminar/
   date: September 2026
 
-- title: C-motivic periodic self-maps
+- title: $\mathbb{C}$-motivic periodic self-maps
   venue: NMSU Topology Seminar
   date: September 2026
 

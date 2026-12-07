@@ -2,8 +2,12 @@
 # Fields: title, venue, url (optional link on the venue), date, links (optional: label + url).
 # Newest first.
 
+- title: Periodic phenomena in stable motivic homotopy theory
+  venue: SLMath Research Seminar
+  date: December 2026
+
 - title: Hopf rings in topology
-  venue: SLMath Learning seminar on Bachmann-Hopkins
+  venue: SLMath Learning Seminar on Bachmann-Hopkins
   url: https://www.slmath.org/video-details/29660/40388
   date: December 2026
 

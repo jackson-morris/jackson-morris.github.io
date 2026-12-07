@@ -26,7 +26,7 @@ My [research interests](research.md) are in motivic and chromatic homotopy theor
 
 <!-- I try to collect resources which I have found useful on various topics. Feel free to email me if you have anything to contribute! -->
 
-<h2>Upcoming travel</h2>
+<!-- <h2>Upcoming travel</h2>
 
 Nothing!
 
@@ -74,5 +74,5 @@ Nothing!
     <li> Graduate Students in Geometry, Topology, and Algebra (Phildaelphia, PA), May 2022</li>
     </ul>
 
-</details>
+</details> -->
 

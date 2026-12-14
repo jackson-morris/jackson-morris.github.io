@@ -123,7 +123,9 @@
 // .pub__title a { color: $card-black; }
 
 .pubs--notes .pub__title a,
-.pubs--notes .pub__abstract a { color: $link-color; }
+.pubs--notes .pub__abstract a,
+.pubs--teaching .pub__title a,
+.pubs--teaching .pub__abstract a { color: $link-color; }
 
 
 .pub[hidden] { display: none; }

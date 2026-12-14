@@ -4,7 +4,30 @@ title: "TEACHING"
 permalink: /teaching/
 author_profile: true
 ---
-In Spring 2027, I am teaching [Math 2410 - *Methods of linear algebra*](Spring2027-MATH2410-LinearAlgebra.md) and [Math 2610/5610 - *Ordinary differential equations*](Spring2027-MATH2610-DifferentialEquations.md).
+<div class="section-card"><h2>Current courses</h2></div>
+
+{% include teaching_cards.html items=site.data.teaching.current %}
+
+<div class="section-card"><h2>Lead instructor</h2></div>
+
+{% include teaching_cards.html items=site.data.teaching.lead %}
+
+<div class="section-card"><h2>Assistant</h2></div>
+
+{% include teaching_cards.html items=site.data.teaching.assistant_uw %}
+
+Additionally, I have been an assistant for the following external events:
+
+{% include teaching_cards.html items=site.data.teaching.assistant_external %}
+
+<div class="section-card"><h2>Directed reading projects</h2></div>
+
+I mentored many undergraduate students through the [University of Washington directed reading program](https://sites.uw.edu/wdrp/).
+
+{% include teaching_cards.html items=site.data.teaching.reading %}
+
+
+<!-- In Spring 2027, I am teaching [Math 2410 - *Methods of linear algebra*](Spring2027-MATH2410-LinearAlgebra.md) and [Math 2610/5610 - *Ordinary differential equations*](Spring2027-MATH2610-DifferentialEquations.md).
 
 <h2>Lead instructor</h2>
 
@@ -51,4 +74,4 @@ I mentored many undergraduate students through the [University of Washington dir
 * **Winter 2023**: Algebraic topology
   * Topics included CW complexes, homology, and cohomology. Text used was Chapters 2, 3 of Hatcher's [Algebraic Topology](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf).
 * **Fall 2022**: The fundamental group and covering spaces
-  * Topics included the fundamental group, Mayer-Vietoris, covering spaces, deck transformations, universal covers. Text used was Chapters 7-11 of Lee's Introduction to Topological Manifolds.
+  * Topics included the fundamental group, Mayer-Vietoris, covering spaces, deck transformations, universal covers. Text used was Chapters 7-11 of Lee's Introduction to Topological Manifolds. -->

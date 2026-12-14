@@ -1,0 +1,18 @@
+{% comment %}
+  Teaching cards. Usage: {% include teaching_cards.html items=site.data.teaching.lead %}
+  Fields per item: title, url (optional), meta (list of markdown strings), description (optional markdown).
+{% endcomment %}
+<div class="pubs pubs--teaching">
+{% for c in include.items %}
+<article class="pub">
+<h3 class="pub__title">{% if c.url %}<a href="{{ c.url }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</h3>
+{% if c.meta %}<p class="pub__meta">
+{% for m in c.meta %}<span>{{ m | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+{% endfor %}</p>{% endif %}
+{% if c.description %}<details class="pub__abstract">
+<summary>Description</summary>
+{{ c.description | markdownify }}
+</details>{% endif %}
+</article>
+{% endfor %}
+</div>

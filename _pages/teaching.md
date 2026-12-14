@@ -4,7 +4,7 @@ title: "TEACHING"
 permalink: /teaching/
 author_profile: true
 ---
-In Spring 2027, I am teaching Math 2410 - *Methods of linear algebra* and Math 2610/5610 - *Ordinary differential equations*.
+In Spring 2027, I am teaching [Math 2410 - *Methods of linear algebra*](Spring2027-MATH2410-LinearAlgebra.md) and [Math 2610/5610 - *Ordinary differential equations*](Spring2027-MATH2610-DifferentialEquations.md).
 
 <h2>Lead instructor</h2>
 

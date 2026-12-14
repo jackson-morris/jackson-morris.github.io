@@ -1,7 +1,13 @@
-# Teaching cards (rendered by _includes/teaching_cards.html on the Teaching page).
-# Each card: title (required), url (optional, links the title), meta (optional list of
-# short markdown strings shown on one line separated by bars), description (optional
-# markdown, shown behind a "Description" toggle).
+# Teaching page data.
+#
+# current:   cards shown at the top (rendered by _includes/teaching_cards.html)
+# previous:  everything else, inside the "Previous courses" accordion
+#            (rendered by _includes/teaching_previous.html).
+#            One entry per school; each school has groups of items.
+#
+# Item fields: title (required), url (optional), meta (optional list of short markdown
+# strings shown on one line separated by bars), description (optional markdown).
+# Group fields: heading (optional), intro (optional markdown), items.
 
 current:
   - title: Math 2410 - Methods of linear algebra
@@ -13,81 +19,87 @@ current:
     meta:
       - "Spring 2027"
 
-lead:
-  - title: MATH 480 - Homotopy theory
-    url: /math480spring2026/
-    meta:
-      - "Spring 2026"
-  - title: MATH 208 - Linear Algebra
-    meta:
-      - "Summer 2023"
-      - "[Here is a recording](https://drive.google.com/file/d/1rwfSVm7kO3fhmomm0s6gtLGiLPpq0Wda/view) of a lecture I gave for this course."
-  - title: MATH 208 - Linear Algebra
-    meta:
-      - "Winter 2023"
+previous:
+  - school: University of Washington
+    groups:
+      - heading: Lead instructor
+        items:
+          - title: MATH 480 - Homotopy theory
+            url: /math480spring2026/
+            meta:
+              - "Spring 2026"
+          - title: MATH 208 - Linear Algebra
+            meta:
+              - "Summer 2023"
+              - "[Here is a recording](https://drive.google.com/file/d/1rwfSVm7kO3fhmomm0s6gtLGiLPpq0Wda/view) of a lecture I gave for this course."
+          - title: MATH 208 - Linear Algebra
+            meta:
+              - "Winter 2023"
+      - heading: Assistant
+        intro: "I was an assistant for the following courses at the University of Washington:"
+        items:
+          - title: MATH 120 - Precalculus
+          - title: MATH 124 - Calculus I
+          - title: MATH 126 - Calculus III
+          - title: MATH 208 - Linear algebra
+          - title: MATH 300 - Introduction to mathematical reasoning
+          - title: MATH 441 - Topology
+      - heading: Directed reading projects
+        intro: "I mentored many undergraduate students through the [University of Washington directed reading program](https://sites.uw.edu/wdrp/)."
+        items:
+          - title: Homological algebra over the Steenrod algebra
+            meta:
+              - "Summer 2025"
+              - "Texts used: Weibel's [Homological Algebra](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/weibel-homv2.pdf) and Mike Hill's lecture notes on [Computational Methods in Algebraic Topology](https://www.math.ucla.edu/~mikehill/Teaching/Math885.html)"
+            description: "An exploration into homological algebra motivated by computing Ext over the Steenrod algebra."
+          - title: Homotopy theory
+            meta:
+              - "Spring 2025"
+              - "Text used: Chapter 4 of Hatcher's [Algebraic Topology](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)"
+            description: "Topics included higher homotopy groups, Hurewicz isomorphism, Freudenthal suspension theorem, fibrations and cofibrations, long exact sequences in homotopy groups, stable homotopy groups."
+          - title: Representation theory of finite groups
+            meta:
+              - "Fall 2024"
+              - "Text used: Chapter 1 of Sagan's [The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions](https://fardila.com/Clase/RepTh/sagan.pdf)"
+            description: "Finite groups and their representations over the complex numbers."
+          - title: Representation theory of finite groups
+            meta:
+              - "Spring 2024"
+              - "Text used: Chapter 1 of Sagan's [The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions](https://fardila.com/Clase/RepTh/sagan.pdf)"
+            description: "Finite groups and their representations over the complex numbers."
+          - title: Geometric group theory
+            meta:
+              - "Winter 2023"
+              - "Text used: Chapters 1,2 and 3 of Clay and Margalit's [Office Hours with a Geometric Group Theorist](https://cjhb.site/Files.php/HTML/C3.2%20Geometric%20Group%20Theory/Matt%20Clay%20(editor)%2C%20Dan%20Margalit%20(editor)%20-%20Office%20Hours%20with%20a%20Geometric%20Group%20Theorist-Princeton%20University%20Press%20(2017).pdf)"
+            description: "An introduction to the geometry of finite groups."
+          - title: Algebraic topology
+            meta:
+              - "Winter 2023"
+              - "Text used: Chapters 2, 3 of Hatcher's [Algebraic Topology](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)"
+            description: "Topics included CW complexes, homology, and cohomology."
+          - title: The fundamental group and covering spaces
+            meta:
+              - "Fall 2022"
+              - "Text used: Chapters 7-11 of Lee's Introduction to Topological Manifolds"
+            description: "Topics included the fundamental group, Mayer-Vietoris, covering spaces, deck transformations, universal covers."
 
-assistant_uw:
-  - title: Assistant for courses at the University of Washington
-    meta:
-      - "MATH 120 - Precalculus"
-      - "MATH 124 - Calculus I"
-      - "MATH 126 - Calculus III"
-      - "MATH 208 - Linear algebra"
-      - "MATH 300 - Introduction to mathematical reasoning"
-      - "MATH 441 - Topology"
-
-assistant_external:
-  - title: PCMI Experimental Math Lab
-    url: https://www.ias.edu/pcmi/pcmi-2024-summer-session
-    meta:
-      - "Summer 2024"
-      - "Organized by [J.D. Quigley](https://quigleyjd.github.io/) (University of Virginia)"
-      - "[Here is a document](https://quigleyjd.github.io/PCMI_XML_2024.pdf) created by J.D. and myself for this summer program."
-      - "One of the projects we supervised resulted in [a paper](https://arxiv.org/abs/2409.19929). Congrats!"
-  - title: eCHT Reading Seminar - Quadratic Curve Counting
-    url: https://s.wayne.edu/echt/echt-reading-seminars/reading-seminar-quadratic-enrichments-fall-2024/
-    meta:
-      - "Fall 2024"
-      - "Organized by [Thomas Brazelton](https://tbrazel.github.io/) (Harvard University) and [Sabrina Pauli](https://homepage.sabrinapauli.com/) (TU Darmstadt)"
-  - title: eCHT Research Seminar
-    url: https://s.wayne.edu/echt/echt-research-seminar/
-    meta:
-      - "Fall 2025 to Spring 2026"
-      - "Organized by [Dan Isaksen](https://s.wayne.edu/isaksen/) (Wayne State University), [Guchuan Li](https://guchuanli.github.io/) (Peking University), [David Mehrle](https://www.davidmehrle.com/) (University of Kentucky), and [J.D. Quigley](https://quigleyjd.github.io/) (University of Virginia)"
-
-reading:
-  - title: Homological algebra over the Steenrod algebra
-    meta:
-      - "Summer 2025"
-      - "Texts used: Weibel's [Homological Algebra](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/weibel-homv2.pdf) and Mike Hill's lecture notes on [Computational Methods in Algebraic Topology](https://www.math.ucla.edu/~mikehill/Teaching/Math885.html)"
-    description: "An exploration into homological algebra motivated by computing Ext over the Steenrod algebra."
-  - title: Homotopy theory
-    meta:
-      - "Spring 2025"
-      - "Text used: Chapter 4 of Hatcher's [Algebraic Topology](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)"
-    description: "Topics included higher homotopy groups, Hurewicz isomorphism, Freudenthal suspension theorem, fibrations and cofibrations, long exact sequences in homotopy groups, stable homotopy groups."
-  - title: Representation theory of finite groups
-    meta:
-      - "Fall 2024"
-      - "Text used: Chapter 1 of Sagan's [The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions](https://fardila.com/Clase/RepTh/sagan.pdf)"
-    description: "Finite groups and their representations over the complex numbers."
-  - title: Representation theory of finite groups
-    meta:
-      - "Spring 2024"
-      - "Text used: Chapter 1 of Sagan's [The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions](https://fardila.com/Clase/RepTh/sagan.pdf)"
-    description: "Finite groups and their representations over the complex numbers."
-  - title: Geometric group theory
-    meta:
-      - "Winter 2023"
-      - "Text used: Chapters 1,2 and 3 of Clay and Margalit's [Office Hours with a Geometric Group Theorist](https://cjhb.site/Files.php/HTML/C3.2%20Geometric%20Group%20Theory/Matt%20Clay%20(editor)%2C%20Dan%20Margalit%20(editor)%20-%20Office%20Hours%20with%20a%20Geometric%20Group%20Theorist-Princeton%20University%20Press%20(2017).pdf)"
-    description: "An introduction to the geometry of finite groups."
-  - title: Algebraic topology
-    meta:
-      - "Winter 2023"
-      - "Text used: Chapters 2, 3 of Hatcher's [Algebraic Topology](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)"
-    description: "Topics included CW complexes, homology, and cohomology."
-  - title: The fundamental group and covering spaces
-    meta:
-      - "Fall 2022"
-      - "Text used: Chapters 7-11 of Lee's Introduction to Topological Manifolds"
-    description: "Topics included the fundamental group, Mayer-Vietoris, covering spaces, deck transformations, universal covers."
+  - school: External
+    groups:
+      - items:
+          - title: PCMI Experimental Math Lab
+            url: https://www.ias.edu/pcmi/pcmi-2024-summer-session
+            meta:
+              - "Summer 2024 (assistant)"
+              - "Organized by [J.D. Quigley](https://quigleyjd.github.io/) (University of Virginia)"
+              - "[Here is a document](https://quigleyjd.github.io/PCMI_XML_2024.pdf) created by J.D. and myself for this summer program."
+              - "One of the projects we supervised resulted in [a paper](https://arxiv.org/abs/2409.19929). Congrats!"
+          - title: eCHT Reading Seminar - Quadratic Curve Counting
+            url: https://s.wayne.edu/echt/echt-reading-seminars/reading-seminar-quadratic-enrichments-fall-2024/
+            meta:
+              - "Fall 2024 (assistant)"
+              - "Organized by [Thomas Brazelton](https://tbrazel.github.io/) (Harvard University) and [Sabrina Pauli](https://homepage.sabrinapauli.com/) (TU Darmstadt)"
+          - title: eCHT Research Seminar
+            url: https://s.wayne.edu/echt/echt-research-seminar/
+            meta:
+              - "Fall 2025 to Spring 2026 (assistant)"
+              - "Organized by [Dan Isaksen](https://s.wayne.edu/isaksen/) (Wayne State University), [Guchuan Li](https://guchuanli.github.io/) (Peking University), [David Mehrle](https://www.davidmehrle.com/) (University of Kentucky), and [J.D. Quigley](https://quigleyjd.github.io/) (University of Virginia)"

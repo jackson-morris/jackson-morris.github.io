@@ -1,0 +1,29 @@
+{% comment %}
+  "Previous courses" accordion for the Teaching page. Data: site.data.teaching.previous
+  (one entry per school; each has groups of items). See _data/teaching.yml.
+{% endcomment %}
+<details class="prev-courses">
+<summary class="prev-courses__summary"><div class="section-card"><h2>Previous courses</h2><span class="prev-toggle"></span></div></summary>
+<div class="prev-courses__body">
+{% for s in site.data.teaching.previous %}
+<details class="pub prev-school">
+<summary>{{ s.school }}</summary>
+<div class="prev-school__body">
+{% for g in s.groups %}
+{% if g.heading %}<h4 class="prev-group">{{ g.heading }}</h4>{% endif %}
+{% if g.intro %}<div class="prev-group__intro">{{ g.intro | markdownify }}</div>{% endif %}
+{% for c in g.items %}
+<div class="prev-item">
+<div class="prev-item__title">{% if c.url %}<a href="{{ c.url }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</div>
+{% if c.meta %}<p class="pub__meta">
+{% for m in c.meta %}<span>{{ m | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+{% endfor %}</p>{% endif %}
+{% if c.description %}<div class="prev-item__desc">{{ c.description | markdownify }}</div>{% endif %}
+</div>
+{% endfor %}
+{% endfor %}
+</div>
+</details>
+{% endfor %}
+</div>
+</details>

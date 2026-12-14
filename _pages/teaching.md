@@ -4,27 +4,12 @@ title: "TEACHING"
 permalink: /teaching/
 author_profile: true
 ---
+
 <div class="section-card"><h2>Current courses</h2></div>
 
 {% include teaching_cards.html items=site.data.teaching.current %}
 
-<div class="section-card"><h2>Lead instructor</h2></div>
-
-{% include teaching_cards.html items=site.data.teaching.lead %}
-
-<div class="section-card"><h2>Assistant</h2></div>
-
-{% include teaching_cards.html items=site.data.teaching.assistant_uw %}
-
-Additionally, I have been an assistant for the following external events:
-
-{% include teaching_cards.html items=site.data.teaching.assistant_external %}
-
-<div class="section-card"><h2>Directed reading projects</h2></div>
-
-I mentored many undergraduate students through the [University of Washington directed reading program](https://sites.uw.edu/wdrp/).
-
-{% include teaching_cards.html items=site.data.teaching.reading %}
+{% include teaching_previous.html %}
 
 
 <!-- In Spring 2027, I am teaching [Math 2410 - *Methods of linear algebra*](Spring2027-MATH2410-LinearAlgebra.md) and [Math 2610/5610 - *Ordinary differential equations*](Spring2027-MATH2610-DifferentialEquations.md).

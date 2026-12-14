@@ -128,4 +128,63 @@
 .pubs--teaching .pub__abstract a { color: $link-color; }
 
 
+/* Previous courses accordion */
+.prev-courses { margin: 1.5rem 0 1rem; }
+
+.prev-courses__summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  &::-webkit-details-marker { display: none; }
+  .section-card { margin: 0; }
+}
+
+.prev-toggle {
+  font-size: 0.9em;
+  padding: 0.25em 0.9em;
+  background: #fff;
+  border: 1px solid rgba(128, 128, 128, 0.6);
+  border-radius: 6px;
+  &::before { content: "Show"; }
+}
+.prev-courses[open] .prev-toggle {
+  color: #fff;
+  background: $card-black;
+  border-color: $card-black;
+  &::before { content: "Hide"; }
+}
+
+.prev-courses__body { margin-top: 1rem; }
+
+.prev-school > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  &::-webkit-details-marker { display: none; }
+  &::before {
+    content: "";
+    width: 0.4em;
+    height: 0.4em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+  }
+}
+.prev-school[open] > summary::before { transform: rotate(45deg); }
+
+.prev-group { margin: 1rem 0 0.4rem; font-size: 1em; font-style: italic; }
+.prev-group__intro p { margin: 0 0 0.6rem; }
+.prev-item { margin: 0 0 0.7rem; }
+.prev-item__title { font-weight: 700; }
+.prev-item .pub__meta { margin: 0.1em 0 0; }
+.prev-item__desc p { margin: 0.2em 0 0; font-size: 0.9em; }
+
+.prev-courses a { color: $link-color; }
+
+
 .pub[hidden] { display: none; }

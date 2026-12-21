@@ -1,0 +1,3380 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1.5in]{geometry}
+\usepackage{amsmath, amsthm, amssymb, amscd}
+\let\oldin\in
+\let\oldinfty\infty
+\let\oldlangle\langle
+\let\oldrangle\rangle
+\let\oldsum\sum
+
+\usepackage{mathabx}
+\renewcommand{\in}{\oldin}
+\renewcommand{\infty}{\oldinfty}
+\renewcommand{\langle}{\oldlangle}
+\renewcommand{\rangle}{\oldrangle}
+\renewcommand{\sum}{\oldsum}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks, allcolors=purple!90!black]{hyperref}
+\hypersetup{
+    colorlinks = true,
+    linkcolor = Blue,
+    citecolor = purple!90!black,
+    urlcolor = OliveGreen,
+    pdftitle={MATH 2410: Linear Algebra},
+    pdfauthor={Jackson Morris}
+}
+\usepackage[nameinlink,capitalize]{cleveref}
+\usepackage[parfill]{parskip}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+%%% Theorem environments (numbered consecutively within each section)
+\newtheorem{theorem}{Theorem}[section]
+\AddToHook{env/theorem/begin}{\crefalias{theorem}{theorem}}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\AddToHook{env/construction/begin}{\crefalias{theorem}{construction}}
+\crefname{construction}{construction}{constructions}
+\Crefname{construction}{Construction}{Constructions}
+
+\newtheorem{definition}[theorem]{Definition}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+
+\newtheorem{remark}[theorem]{Remark}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+
+\newtheorem{example}[theorem]{Example}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+
+\newtheorem{problem}[theorem]{Problem}
+\AddToHook{env/problem/begin}{\crefalias{theorem}{problem}}
+\crefname{problem}{problem}{problems}
+\Crefname{problem}{Problem}{Problems}
+
+%%% Macros (Jackson)
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\blank}{\vskip 3mm}
+\let\badsum\sum
+\renewcommand{\sum}{\badsum\limits}
+\newcommand{\textbook}[1]{\noindent\textit{Textbook reference:} #1.\par}
+
+% matrices: allow an entry that starts with "["
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+  \hskip -\arraycolsep
+  \let\@ifnextchar\new@ifnextchar
+  \array{#1}}
+\makeatother
+
+\setcounter{tocdepth}{1}
+\setlength{\arraycolsep}{3.5pt}
+
+%%% Title, author
+\title{MATH 2410: Linear Algebra}
+
+\author{Jackson Morris}
+\address{Department of Mathematics,
+Vanderbilt University,
+Nasvhille, TN, USA}
+\email{\href{mailto:jacksonmorris1999@gmail.com}{\textcolor{purple!90!black}{jacksonmorris1999@gmail.com}}}
+
+\begin{document}
+
+\begin{abstract}
+These are the lecture notes that I used when teaching MATH 2410 at Vanderbilt.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Lines and Linear Equations}
+
+\textbook{Chapter 1.1}
+
+One of the motivating questions of this course will be: how do we find where two linear things intersect? Let's make this more precise with an example.
+
+\begin{example}
+    Suppose we have two lines in the real plane $\R^2$:
+    \[L_1: y = 3x-1 \qquad L_2: y = -2x+2.\]
+    Do these lines intersect? And if so, in what way do they intersect? We can answer this question in a few ways. First, we can just graph these lines.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[scale=1]{Lines Intersect.png}
+        \caption{The red line $L_1$ and the blue line $L_2$ in the plane.}
+        \label{fig:Lines Intersect}
+    \end{figure}
+    This is a nice way to find out that the lines do intersect and in exactly one point. However, if we want to find the actual coordinates of this intersection we must do some algebra.
+    \begin{gather*}
+        \begin{array}{l}
+            y = 3x-1 \\
+            y = -2x+2
+        \end{array}\\
+        \xrightarrow{rearrange}
+        \begin{array}{ll}
+            3x-y&=1 \\
+            -2x-y&=-2
+        \end{array}\\
+        \xrightarrow{subtract}
+        (3-(-2))x+(-1-(-1))y=1-(-2)
+        \\
+        \to 5x+0y=3 \\
+        \to x=3/5
+    \end{gather*}
+\end{example}
+
+This shows that the $x$-coordinate of the intersection point is $3/5$. Since this point lies on both $L_1$ and $L_2$, we can find the $y$-coordinate of the intersection point by plugging $3/5$ into either equation. Let's use the equation for $L_1$:
+\[
+    y = 3(3/5)-1=9/5 -1 = 4/5.
+\]
+So, through algebra we have deduced that these lines intersect exactly once at the point $(3/5, 4/5)$. Notice the advantage here: the algebraic method tells us not only how our lines intersect, but also gives us the exact coordinates. This might not seem like a big deal in the case of two lines in the plane, but what if we were intersecting things in a bigger space?
+\begin{itemize}
+    \item Can we find out if two lines in $\R^3$ intersect?
+    \item Can we find out if \textbf{multiple} lines in $\R^3$ intersect?
+    \item Can we find out if two \textbf{planes} in $\R^3$ intersect?
+    \item Can we find out if \textbf{multiple} planes in $\R^3$ intersect?
+\end{itemize}
+These situations are much harder to visualize and quickly get more complicated. Finding a way to answer these questions is the first goal of this course.
+
+\blank
+
+A \textbf{linear equation} is an equation of the form
+\[a_1x_1+a_2x_2+ \hdots + a_nx_n = b,\]
+where $a_1, a_2, \hdots, a_n$ are real numbers, the \textbf{coefficients}, and $x_1, x_2, \hdots, x_n$ are variables. 
+
+\begin{remark}
+    An important thing to notice is that in a linear equation, none of the variables have an exponent other than $0$ or $1$. This means that something like $y=x^2$ is not a linear equation! This should reinforce how the geometric objects corresponding to these equations should be like straight lines or planes in higher dimensions.
+\end{remark}
+
+A \textbf{solution} to a linear equation is some $n$-tuple of real numbers $(s_1, s_2, \hdots, s_n)$ such that
+\[a_1s_1+a_2s_2+\hdots+a_ns_n=b.\]
+The \textbf{solution set} S is, appropriately, the set of all solutions to the given linear equation.
+
+\begin{itemize}
+    \item The solution set to $x_1=3$ is a point. \begin{figure}[H]
+        \centering
+        \includegraphics[scale=.3]{x=3.png}
+        \label{fig:x=3}
+    \end{figure}  
+    \item The solution set to $x_1-x_2=-1$ is a line. \begin{figure}[H]
+        \centering
+        \includegraphics[scale=.8]{3x_1-x_2=-1.png}
+        \label{fig:3x_1-x_2=-1}
+        \end{figure}
+    \item The solution set to $ax_1+bx_2+cx_3=d$ is a plane in $\R^3.$
+    \item The solution set to $ax_1+bx_2+cx_3+dx_4=e$ is a hyperplane in $\R^4$.
+\end{itemize}
+
+A \textbf{system of linear equations} is a collection of linear equations arranged in a nice way:
+\[\begin{array}{cccc}
+    a_{11}x_1 +a_{12}x_2+ & \hdots & + a_{1n}x_n&=b_1  \\
+    a_{21}x_1 +a_{22}x_2+ & \hdots & + a_{2n}x_n&=b_2  \\
+    \vdots & \ddots & \vdots & \vdots \\ 
+    a_{m1}x_1+ a_{m2}x_2+ & \hdots & + a_{mn}x_m&=b_m.
+\end{array}\]
+There are $m$ rows of equations and $n$ columns of variables. For each coefficient $a_{ij}$, we follow the indexing rule that the $i$ refers to which row/equation the coefficient is in, while the $j$ refers to which variable the coefficient is in front of. Similar to before, a \textbf{solution} to a system of equations is some $n$-tuple of real numbers $(s_1, s_2, \hdots, s_n)$ which is a solution to \textit{each} equation in the system. The \textbf{solution set} is the set of all solutions to the system.
+
+\blank
+
+In our motivating example, we saw that the solution set to the system of equations (where we've replaced y with $x_2$)
+\[\begin{array}{cc}
+    3x_1-x_2 =1  \\
+    -2x_1-x_2 =-2 
+\end{array}\]
+was exactly $\{(3/5, 4/5)\}$, the point of intersection. And, remembering the first section of MATH 126 with all the planes and lines in $\R^3$, it shouldn't be surprising that the solution set to a system of equations defining planes in $\R^3$ can geometrically be interpreted as the intersection of these planes! This is the connection: \textbf{the solution set to a system of equations is the intersection of the planes they define.}
+
+\blank
+
+Not every set of system of equations has a solution. For example, the system
+\[\begin{array}{cc}
+    x_2=x_1\\
+    x_2=x_1+1
+\end{array}\]
+has no solution. Geometrically, these equations define parallel lines. The textbook proves the following:
+\begin{theorem}
+    The solution set to a system of a system of equations contains either 0, 1, or infinitely many points.
+\end{theorem}
+We call a system with no solutions \textbf{inconsistent}, and one with solutions \textbf{consistent}. We have discussed the first two instances. A good toy example for a system of equations which has infinitely many solutions is 
+\[\begin{array}{cc}
+    x=0 \\
+    y=0
+\end{array}\]
+the $yz$-plane and $xz$-plane in $\R^3$. The solution set to this system is $\{(0, 0, z)| z \text{ any real number}\}$, in other words the $z$-axis. 
+
+\blank
+
+Another type of system which is always consistent is one which looks like the following:
+\[\begin{array}{cccc}
+    a_{11}x_1 +a_{12}x_2+ & \hdots & + a_{1n}x_n&=0  \\
+    a_{21}x_1 +a_{22}x_2+ & \hdots & + a_{2n}x_n&=0  \\
+    \vdots & \ddots & \vdots & \vdots \\ 
+    a_{m1}x_1+ a_{m2}x_2+ & \hdots & + a_{mn}x_m&=0.
+\end{array}.\]
+This type of system, where each equation is set equal to $0$, is called a \textbf{homogeneous systemn}. This type of system is always consistent, because $(0, 0, \hdots, 0)$ is always a solution, called the $\textbf{trivial solution}.$
+\blank
+
+This geometric way of thinking is very useful to get some intuition towards understanding the algebra. However, we have already seen that the geometry gets hard very quickly. This begets the question: how do we actually solve systems of linear equations?
+
+\blank
+
+\begin{example}
+    Find the solutions to the system
+    \[\begin{array}{rrrrr}
+       x_1&-2x_2&-5x_3&+3x_4  &=2  \\
+        &x_2&+3x_3&-4x_4 &=7\\
+        & & x_3&+2x_4 &=-4\\
+        & & & x_4 &=5
+    \end{array}\]
+    We can use the method of \textbf{back substitution}. The bottom row tells us that for any solution to the system, we must have that $x_4=5$. We can plug that information into the next row up, telling us that
+    \[x_3+2(5)=x_3+10=-4,\]
+    and so $x_3=-14$. Let's rinse and repeat this process! We know what $x_4$ and $x_3$ must equal. Plugging this information into the next row above tells us that
+    \[x_2+3(-14)-4(5)=7,\]
+    and so $x_2=69.$ Finally, we can plug into the top row:
+    \[x_1-2(69)-5(14)+3(5)=2,\]
+    and so $x_1=55$. Thus, the point $(55, 69, -14, 5)$ is the only point in the solution set to this system.
+\end{example}
+A system of equations that looks like the one in the previous example is said to be in \textbf{upper triangular form}, and for each equation we call the first variable with a nonzero coefficient the \textbf{leading variable}. These triangular systems have a lot of nice properties.
+\begin{itemize}
+    \item Every variable is the leading variable of exactly one equation.
+    \item The number of equations is equal to the number of variables
+    \item There is exactly one solution to the system.
+\end{itemize}
+
+\blank
+
+Triangular systems are the nicest ones we have. They always have a unique solution and we have a nice algorithm to solve them. However, this will not always be the situation we are in. The next nicest systems are in what's called \textbf{echelon form}. these are the systems where each variable is the leading variable of \textbf{at most} one equation. For example, 
+\[\begin{array}{rrrrr}
+   2x_1&-4x_2&+2x_3&+x_4  &=11  \\
+    &x_2&-x_3&+2x_4 & =5\\
+    & & & 3x_4 &=9
+\end{array}\]
+is in echelon form. They look \textit{almost} triangular, just squashed down a little. The goal in solving these systems is to try and back solve as far as possible. Taking the above system, we see that the bottom row tells us that any solution has $x_4=3$. Plugging into the above row, we get something funny:
+\[x_2=5+x_3-2(3)=x_3-1\]
+This tells us that for \textit{any} choice of $x_3$, there is a corresponding $x_2$. So, remembering some nice vocabulary, this lets us take the variable $x_3$ as a \textbf{parameter}. Letting $s_1=x_3$ so as not to confuse our notation, we have that $x_2=s_1-1$. Plugging into the top row of our system, we have:
+\[2x_1-4(s_1-1)+2s_1+3=11,\]
+hence $x_1=2+s_1.$ This lets us write our solution set really nicely as $\{(2+s_1, s_1-1, s_1, 3)| s_1 \text{ any real number}\}$. We have a unique solution for every choice of our parameter $s_1$, and so we have infinitely many solutions!
+
+\blank
+
+In an echelon form system, we call any variable which is not a leading variable a \textbf{free variable}. These end up being the parameters which our solution set depends on; doing this, we have developed the nicest way to solve echelon form systems:
+\begin{itemize}
+    \item Set each free variable equal to a free parameter (like how we set $x_3=s_1$).
+    \item Back substitute.
+\end{itemize}
+
+\section{Linear Systems and Matrices}
+
+\textbook{Chapter 1.2}
+
+Unfortunately, not every system of equations is in echelon form, so we cannot directly apply the methods developed before. For example, how would we start to find the solutions to 
+\[\begin{array}{cc}
+   100x_1+10x_2+x_3  &=117  \\
+   900x_1+30x_2+x_3  &=171 \\
+   2500x_1+50x_2+x_3 &=145,
+\end{array}\]
+where we cannot try to use back-substitution? Well, rather than abandon the method we just handcrafted, let's try instead to \textit{turn any given system of equations into an echelon form system}.
+
+\blank
+
+The \textbf{elementary operations} are a way to transform a system of equations into another equivalent system of equations. By equivalent, I mean that the original system and the transformed system will have the \textit{same solution set}. There are three types of elementary operations.
+\begin{enumerate}
+    \item \textbf{Interchanging equations}
+    In any system of equations, we can swap any rows we want and get an equivalent system.
+    \[
+        \begin{array}{cc}
+        100x_1+10x_2+x_3 &=117  \\
+        900x_1+30x_2+x_3 &=171 
+        \end{array}
+        \xrightarrow{swap}
+        \begin{array}{cc}
+        900x_1+30x_2+x_3  &=171  \\
+        100x_1+10x_2+x_3  &=117 .
+        \end{array}
+    \]
+    \item \textbf{Scaling an equation}
+    We can scale an equation by any nonzero constant and get an equivalent system.
+    \[
+        100x_1+10x_2+x_3= 117 \xrightarrow{\times 3} 300x_1+30x_2+3x_3=351
+    \]
+    \item \textbf{Adding equations together}
+    We can add any equation to another in a system and get an equivalent system.
+    \[
+        \begin{array}{cc}
+        100x_1+10x_2+x_3 &=117  \\
+        900x_1+30x_2+x_3 &=171 
+        \end{array}
+        \xrightarrow{R_1+R_2 \to R_1}
+        \begin{array}{cc}
+        1000x_1+400x_2+2x_3  &=288  \\
+        100x_1+10x_2+x_3  &=117 .
+        \end{array}
+    \]
+\end{enumerate}
+I will use an arrow to denote using an elementary operation, and typically will specify which one above the arrow. For example, I just used $R_1+R_2 \to R_1$ to mean that I am adding equation 1 (or row 1, hence $R_1$) and equation 2 (or row 2, hence $R_2$) and storing the information in equation/row 1. Notice that if we combining the second and third row operations tells us that we can also add \textit{multiples} of equations to another.
+
+\blank
+
+These elementary operations, if we're clever enough, can be used to put a system into echelon form! Take the system from the beginning of class:
+\[\begin{array}{cc}
+   100x_1+10x_2+x_3  &=117  \\
+   900x_1+30x_2+x_3  &=171 \\
+   2500x_1+50x_2+x_3 &=145.
+\end{array}\]
+If we want this to be in echelon form, then we'd better have that the variable $x_1$ is the leading variable of at most one equation. Since it appears in the first, we can kind of "pin" it there, and "clear" the $x_1$ entries below it. First, let's do the elementary operation $R_2 - 9R_1 \to R_2$:
+\[\xrightarrow{R_2-9R_1 \to R_2}
+\begin{array}{lll}
+   100x_1&+10x_2+x_3  &=117  \\
+   &-60x_2-8x_3  &=-882 \\
+   2500x_1&+50x_2+x_3 &=145.
+\end{array}\]
+Now we see that $x_1$ is still a leading variable of the bottom equation. Let's fix that by doing $R_3-25R_1 \to R_3:$
+\[\xrightarrow{R_3 -25R_1 \to R_3}
+\begin{array}{lll}
+    100x_1&+10x_2+x_3&=117\\
+    &-60x_2-8x_3&=-882\\
+    &-200x_2-24x_3&=-2780.
+\end{array}\]
+We're almost there: to get this system into echelon form from here, we only need to make sure that $x_2$ is only a leading variable in that second equation. So, let's do $-\frac{3}{10}R_3+R_2\to R_3$:
+\[\xrightarrow{-\frac{3}{10}R_3+R_2\to R_3}
+\begin{array}{llll}
+    100x_1&+10x_2&+x_3 &=117  \\
+     & -60x_2 &-8x_3 &=-882 \\
+     & & -\frac{4}{5}x_3 &= -48.
+\end{array}
+\]
+Nice!! This system we have ended up with is equivalent to our original system and it's in echelon form. Even better, actually, it's in upper triangular form! We know from last section that this means there is exactly one solution to the system. We can obtain the solution by using back substitution in the usual way, which will yield $(\frac{1}{10}, \frac{67}{10}, 60)$. If we try to connect back with the geometry, this is telling us that the three planes in $\R^3$ defined by these equations intersect in exactly one point and this one point is exactly the solution to this system we just found.
+
+\blank
+
+Now, the variables do not actually matter so much when we are solving a system of equations so long as we organize our data well. It's the coefficients that we are really after. We can actually simplify our notation a little to reflect this by arranging our system of linear equations into an \textbf{augmented matrix}, which is an array containing the coefficients of a system of equations.
+
+\[
+\begin{array}{cc}
+   100x_1+10x_2+x_3  &=117  \\
+   900x_1+30x_2+x_3  &=171 \\
+   2500x_1+50x_2+x_3 &=145
+\end{array}
+\xrightarrow{augment}
+\begin{pmatrix}[ccc|c]
+    100 & 10 & 1 & 117 \\
+    900 & 30 & 1 & 171 \\
+    2500 & 50 & 1 & 145
+\end{pmatrix}.\]
+It is important to note that each of my linear equations was organized; first came the $x_1$ term, then the $x_2$ term, finally the $x_3$ term. This is reflected in the augmented matrix. We can think of the columns of the augmented matrix as the coefficients in front of a specific variable, whereas a row corresponds to a specific linear equation. In this context, we will call the previously described elementary operations as the \textbf{elementary row operations}:
+\begin{enumerate}
+    \item \textbf{Interchange rows} We can interchange rows and get an equivalent augmented matrix.
+    \item \textbf{Scale rows} We can scale a row by a nonzero constant and get an equivalent augmented matrix.
+    \item \textbf{Add rows together} We can add any multiple of rows together and get an equivalent augmented matrix.
+\end{enumerate}
+Similar to before, we say that an augmented matrix is in \textbf{echelon form} if its corresponding system of equations is in echelon form. In this context, we can take an augmented matrix and perform row operations to get an equivalent matrix which is in echelon form. We call this process \textbf{Gaussian Elimination} or, more informally, \textbf{row reduction}. As one last piece of notation, we will call the first nonzero term of a row a \textbf{pivot}, and any column of an augmented matrix containing a pivot is called a $\textbf{pivot column}.$
+
+\blank
+
+\begin{example}
+    Suppose we want to find the solutions to the following system of equations:
+    \[\begin{array}{cc}
+        x_1 +4x_2 -3x_3 = 2  \\
+        3x_1 -2x_2 - x_3 = -1 \\
+        -x_1 +10x_2 -5x_3 = 3
+    \end{array}\]
+    A more concise way to do this, and the way we will throughout this course, is to form the associated augmented matrix and perform Gaussian Elimination. The associated matrix looks like this:
+    \[\begin{pmatrix}[ccc|c]
+        1&4&-3&2\\
+        3&-2&-1&-1\\
+        -1&10&-5&3
+    \end{pmatrix}.\]
+    Just like when we were working with a system of equations, we want to clear below the first nonzero entry, i.e. the pivot in the first row. Let's do this!
+    \[\begin{pmatrix}[ccc|c]
+        1&4&-3&2\\
+        3&-2&-1&-1\\
+        -1&10&-5&3
+    \end{pmatrix}
+    \xrightarrow{R_2-3R_1 \to R_2}
+    \begin{pmatrix}[ccc|c]
+        1&4&-3&2\\
+        0&-14&8&-7\\
+        -1&10&-5&3
+    \end{pmatrix}
+    \xrightarrow{R_2+R_3 \to R_3}
+    \begin{pmatrix}[ccc|c]
+        1&4&-3&2\\
+        0&-14&8&-7\\
+        0&14&-8&5
+    \end{pmatrix}.\]
+    We're almost there. Let's clear below the pivot in the second row.
+    \[\begin{pmatrix}[ccc|c]
+        1&4&-3&2\\
+        0&-14&8&-7\\
+        0&14&-8&5
+    \end{pmatrix}
+    \xrightarrow{R_2+R_3 \to R_3}
+    \begin{pmatrix}[ccc|c]
+        1&4&-3&2\\
+        0&-14&8&-7\\
+        0&0&0&-2
+    \end{pmatrix}.
+    \]
+    Let's try to interpret our data. Our last row, in terms of a linear equation, tells us that
+    \[0x_1+0x_2+0x_3=-2.\]
+    This is ridiculous, because $0 \neq -2$, and so therefore this system of equations is inconsistent. As a connection to geometry, these equations represent planes in $\R^3$ which do not intersect in a common point.
+\end{example}
+
+\blank
+
+Now, echelon form is nice, but in some situations we can go a little nicer and get our augmented matrix into a form that kind of "reads off" our answer to us. We say that an augmented matrix is in \textbf{reduced row echelon form}, or \textbf{RREF}, if:
+\begin{enumerate}
+    \item It is in echelon form.
+    \item All pivots of the matrix are equal to 1.
+    \item The only nonzero entry in a pivot column is the pivot position.
+\end{enumerate}
+What we're doing now is taking an augmented matrix and putting into echelon form  like before, but now we are additionally clearing \textit{above} the pivots and scaling the rows so that the pivots are equal to 1.
+\begin{example}
+    We can take the following augmented matrix and put it into RREF:
+    \begin{align*}
+    \begin{pmatrix}[ccc|c]
+        2&-4&-6&-2 \\
+        0&1&1&2 \\
+        0&0&1&-1
+    \end{pmatrix} 
+    \xrightarrow{4R_2+R_1 \to R_1}
+    \begin{pmatrix}[ccc|c]
+        2&0&-2&6\\
+        0&1&1&2\\
+        0&0&1&-1
+    \end{pmatrix}
+    \xrightarrow{2R_3+R_1\to R_1}
+    \begin{pmatrix}[ccc|c]
+        2&0&0&4\\
+        0&1&1&2\\
+        0&0&1&-1
+    \end{pmatrix} \\
+    \xrightarrow{-R_3+R_2\to R_2}
+    \begin{pmatrix}
+        2&0&0&4\\
+        0&1&0&3\\
+        0&0&1&-1
+    \end{pmatrix}
+    \xrightarrow{\frac{1}{2}R_1 \to R_1}
+    \begin{pmatrix}[ccc|c]
+        1&0&0&2\\
+        0&1&0&3\\
+        0&0&1&-1
+    \end{pmatrix}
+    \end{align*}
+    The nice thing about these types of systems is they read off the answers to us: the solution set to this augmented matrix is the single point $(2, 3, -1).$
+\end{example}
+
+
+\section{Vectors}
+
+\textbook{Chapter 2.1}
+
+Here, we will recall some of the geometry developed in Calculus 3 and develop it to higher dimensions. This will give us a good vocabulary to use when we talk about linear algebra. The main idea is that, if algebra is the study of  arithmetic performed on real numbers, then linear algebra is arithmetic performed on vectors.
+
+\blank
+
+A \textbf{vector} is an $n$-tuple $(u_1, u_2, \hdots, u_n)$ of real numbers. the set of all vectors with $n$ entries is $n$-dimensional \textbf{Euclidean space}, denoted by $\R^n$. In Calculus 3, we think of vectors in $\R^3$ as an arrow starting at the origin and ending at a specified point $(v_1, v_2, v_3)$. I mean the same thing here, just that there are more coordinates. We can add and subtract vectors component-wise as well. and we have a \textbf{zero vector}, which is $\textbf{0}=(0, 0, \hdots, 0).$ As a slight change, from now on I will write vectors in \textbf{column style}:
+\[\begin{pmatrix}
+    u_1\\
+    u_2\\
+    \vdots \\
+    u_n
+\end{pmatrix}.\]
+A for any scalar $c$, we can scale a vector in the usual way:
+\[
+c\begin{pmatrix}
+    u_1\\
+    u_2\\
+    \vdots \\
+    u_n
+\end{pmatrix} = 
+\begin{pmatrix}
+    cu_1 \\
+    cu_2 \\
+    \vdots \\
+    cu_n
+\end{pmatrix}.\]
+There are some nice algebraic properties of vectors that can be summed up by this theorem.
+\begin{theorem}
+    Let $a$ and $b$ be scalars and $\vec{u}$, $\vec{v}$, and $\vec{w}$ be vectors in $\R^n$.
+    \begin{enumerate}
+        \item $\vec{u}+\vec{v} = \vec{v}+\vec{u}$
+        \item $a(\vec{u}+\vec{v})=a\vec{u}+a\vec{v}$
+        \item $(a+b)\vec{v}=a\vec{v}+b\vec{v}$
+        \item $(\vec{u}+\vec{v})+\vec{w}=\vec{u}+(\vec{v}+\vec{w})$
+        \item $a(b\vec{u})=(ab)\vec{u}$
+        \item $\vec{u}+(-\vec{u})=0$
+        \item $\vec{u}+0=0+\vec{u}=\vec{u}$
+        \item $1\vec{u}=\vec{u}$
+    \end{enumerate}
+\end{theorem}
+Here is a quick refresher on what the geometry of vector algebra looks like:
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=.9\linewidth]{vector geometry.jpeg}
+        \caption{Vector geometry in $\R^2$.}
+        \label{fig:vector geometry}
+\end{figure}
+
+Next, we introduce some of the vocabulary of vector arithmetic. A \textbf{linear combination} of a set of vectors $\{\vec{u_1}, \vec{u_2}, \hdots, \vec{u_n}\}$ is a sum
+\[c_1\vec{u_1}+c_2\vec{u_2}+\hdots+c_n\vec{u_n}\]
+for any choice of scalars $c_1, c_2, \hdots, c_n.$ The importance here is that linear combinations of vectors give a different way to view a system of equations. In fact, they relate the same information!
+
+\begin{example}
+    For what scalar values of $x_1$ and $x_2$ is the following true?
+    \[
+    x_1\begin{pmatrix}
+        2\\
+        3\\
+        1
+    \end{pmatrix}
+    +x_2\begin{pmatrix}
+        3\\
+        1\\
+        2
+    \end{pmatrix}
+    =\begin{pmatrix}
+        28\\
+        21\\
+        17
+    \end{pmatrix}?\]
+    Let's write out what this means. We know how to perform scalar multiplication and we know how to add vectors:
+    \[
+    \begin{pmatrix}
+        2x_1\\
+        3x_1\\
+        x_1
+    \end{pmatrix}
+    + \begin{pmatrix}
+        3x_2\\
+        x_2\\
+        2x_2
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        2x_1+3x_2\\
+        3x_1+x_2\\
+        x_1+2x_2
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        28\\
+        21\\
+        17
+    \end{pmatrix}.\]
+    Well, if we just drop the parentheses around these vectors, we have a system of linear equations to solve!
+    \[\begin{array}{cc}
+        2x_1 +3x_2&=28  \\
+        3x_1+x_2 &=21 \\
+        x_1+2x_2 &=17.
+    \end{array}\]
+    We know how to find the solutions to a set of linear equations: we form the augmented matrix, row reduce until we are in RREF, then read off the answer. I'll save all of the details (you should do them), but the end result is the following:
+    \[
+    \begin{pmatrix}[cc|c]
+        2 & 3 &28\\
+        3&1&21\\
+        1&2&17
+    \end{pmatrix}
+    \to
+    \begin{pmatrix}[cc|c]
+        1&0&5\\
+        0&1&6\\
+        0&0&0
+    \end{pmatrix} .   
+    \]
+    Thus the only values of $x_1$ and $x_2$ to yield the given linear combination is $x_1=5$ and $x_2=6$. As a quick note, from now on we will write this solution in \textbf{vector form}, which just means as the vector $\vec{x}=\begin{pmatrix}
+        5\\
+        6
+    \end{pmatrix}.$ This notation, like everything in this section, makes things more concise. For example, if we have a solution set to a system of equations which is given by 
+    \[
+    \begin{array}{rc}
+        2-11s_1 &=x_1  \\
+        3+s_1 &=x_2 \\
+        s_1 &=x_3,
+    \end{array}\]
+    where $s_1$ is a free variable, then we can write this in vector form as
+    \[   
+        \vec{x} = \begin{pmatrix}
+            2\\
+            3\\
+            0
+        \end{pmatrix}+s_1
+        \begin{pmatrix}
+            -11\\
+            1\\
+            1
+        \end{pmatrix}.
+    \]
+\end{example}
+
+
+\section{Span}
+
+\textbook{Chapter 2.2}
+
+Here is a new type of problem we can ask using our new vocabulary. Suppose we are given the vectors $\vec{e_1}=\begin{pmatrix}
+    1\\
+    0
+\end{pmatrix}$ and $\vec{e_2}=\begin{pmatrix}
+    0\\
+    1
+\end{pmatrix}$. Can we write the vector $\begin{pmatrix}
+    5\\
+    6
+\end{pmatrix}$
+as a linear combination of $\vec{e_1}$ and $\vec{e_2}$? Sure! It's not hard to see that
+\[
+\begin{pmatrix}
+    5\\
+    6
+\end{pmatrix} = 5\vec{e_1}+6\vec{e_2} = 5\begin{pmatrix}
+    1\\
+    0
+\end{pmatrix} +6 \begin{pmatrix}
+    0\\
+    1
+\end{pmatrix}.\]
+In fact, for any vector $\begin{pmatrix}
+    a\\
+    b
+\end{pmatrix}$ in $\R^2$, there is a unique linear combination of $\vec{e_1}$ and $\vec{e_2}$ to do this! Namely, the linear combination $a\vec{e_1}+b\vec{e_2}$. 
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[scale=.3]{span 1.jpeg}
+        \caption{$5\vec{e_1}+6\vec{e_2}=\begin{pmatrix}
+            5\\
+            6
+        \end{pmatrix}$}
+        \label{fig:Span 1}
+\end{figure}
+
+What if instead of being given $\vec{e_1}$ and $\vec{e_2}$ at the beginning, we were given $\begin{pmatrix}
+    2\\
+    0
+\end{pmatrix}$ and 
+$\begin{pmatrix}
+    3\\
+    0
+\end{pmatrix}$? Could we still write $\begin{pmatrix}
+    5\\
+    6
+\end{pmatrix}$ as a linear combination of these two? No! No matter what coefficients we choose, any linear combination will look like
+\[a\begin{pmatrix}
+    2\\
+    0
+\end{pmatrix}
++
+b\begin{pmatrix}
+    3\\
+    0
+\end{pmatrix}
+=
+\begin{pmatrix}
+    2a+3b\\
+    0
+\end{pmatrix},\]
+and in particular the $x_2$-coordinate will always be 0. Geometrically, the two vectors we have been given live on the $x_1$-axis, and so any linear combination of them must also live there.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[scale=.2]{span 2.jpeg}
+        \caption{No linear combination of the blue and purple vectors will ever be above or below the $x_1$-axis}
+        \label{fig:Span 2}
+\end{figure}
+
+\blank
+
+So, we have seen that for one choice of vectors we can "get everywhere" in $\R^2$, while for another we cannot. Let's quantify this. The \textbf{span} of a set of vectors $\{u_1, u_2, \hdots, u_m\}$, denoted $\text{span}\{u_1, u_2, \hdots, u_m\}$, is the set of all linear combinations 
+\[a_1u_1+a_2u_2+\hdots+a_mu_m,\]
+for any real numbers $a_1, a_2, \hdots, a_m$. In other words, the span of a set of vectors living in $\R^n$ is every where we can get to in $\R^n$ by adding multiples of these vectors together. If a collection of vectors $\{u_1, u_2, \hdots, u_m\}$ living in $\R^n$ has the property that $\text{span}\{u_1, u_2, \hdots, u_m\}=\R^n$, then we say that the set \textbf{spans} $R^n$. For example, we say above that the set $\{\vec{e_1}, \vec{e_2}\}$ spans $\R^2$. 
+
+\blank
+
+We can use our linear algebra tools to check if a set of vectors spans all or contains a particular vector of interest.
+
+\begin{example}
+    We can show that the vector $\vec{v}=\begin{pmatrix}
+        1\\
+        0\\
+        0
+    \end{pmatrix}$
+    is not in $\text{span}\left\{\begin{pmatrix}2\\
+    1\\
+    1\end{pmatrix}, \begin{pmatrix}
+        1\\
+        2\\
+        3
+    \end{pmatrix}\right\}.$ For $\vec{v}$ to be in this span, we would have to have a linear combination
+    \[x_1\begin{pmatrix}
+        2\\
+        1\\
+        1
+    \end{pmatrix}+x_2\begin{pmatrix}
+        1\\
+        2\\
+        3
+    \end{pmatrix}=\begin{pmatrix}
+        1\\
+        0\\
+        0
+    \end{pmatrix}.\]
+    Well, we saw before that finding solutions to this equation is the same as row reducing the augmented matrix. Let's write it out get into RREF:
+    \[\begin{pmatrix}[cc|c]
+        2&1&1\\
+        1&2&0\\
+        1&3&0
+    \end{pmatrix} \to
+    \begin{pmatrix}[cc|c]
+        1&2&0\\
+        0&1&0\\
+        0&0&1
+    \end{pmatrix}.\]
+    But this last row tells us that $0x_1+0x_2=1$. This is impossible, and so no such solution can exist, and therefore $\vec{v}$ cannot be in this span.
+\end{example}
+There is geometry behind $\text{span}\{u_1, \hdots, u_m\}$. Here are some examples of what the span of a set of vectors can look like:
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=.9\linewidth]{1 vector 2 vector.jpeg}
+        \caption{The span of a nonzero vector is a line, while the span of two nonzero vectors can be either a line or a plane.}
+        \label{fig:1 vectos 2 vector}
+\end{figure}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=.9\linewidth]{3 vector.jpeg}
+        \caption{The span of 3 nonzero vectors can be either a line, a plane, or a space.}
+        \label{fig:3 vector}
+    \end{figure}
+\begin{example}
+    Does \[\text{span}\left\{\begin{pmatrix}
+        1\\
+        0\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        1\\
+        1\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        1\\
+        1\\
+        1
+    \end{pmatrix}\right\} = \R^3?\]
+    To answer this, we need to take any arbitrary vector $\begin{pmatrix}
+        a\\
+        b\\
+        c
+    \end{pmatrix}$ in $\R^3$ and see if there is some linear combination
+    \[x_1\begin{pmatrix}
+        1\\
+        0\\
+        0
+    \end{pmatrix}
+    +x_2\begin{pmatrix}
+        1\\
+        1\\
+        0
+    \end{pmatrix}
+    +x_3\begin{pmatrix}
+        1\\
+        1\\
+        1
+    \end{pmatrix}
+    =\begin{pmatrix}
+        a\\
+        b\\
+        c
+    \end{pmatrix}.\]
+    Let's take the augmented matrix and row reduce:
+    \[\begin{pmatrix}[ccc|c]
+        1&1&1&a\\
+        0&1&1&b\\
+        0&0&1&c
+    \end{pmatrix}
+    \to
+    \begin{pmatrix}[ccc|c]
+        1&0&0&a-b\\
+        0&1&0&b-c\\
+        0&0&1&c
+    \end{pmatrix}.\]
+    So, we see that the vector $\begin{pmatrix}
+        a-b\\
+        b-c\\
+        c
+    \end{pmatrix}$ is a solution to the linear system above (in fact, this is in echelon form so it is the only solution).
+\end{example}
+
+\blank
+
+This last example gives rise to a more general fact which is one of the cornerstones of linear algebra.
+
+\begin{theorem}
+    A vector $v$ is in $\text{span}\{u_1, u_2, \hdots, u_m\}$ if and only if the augmented matrix \[\begin{pmatrix}[cccc|c]
+        &&&& \\
+        u_1&u_2&\cdots & u_m&v\\
+        &&&&
+    \end{pmatrix}\]
+    has a solution.
+\end{theorem}
+The notation $\begin{pmatrix}[cccc|c]
+        &&&& \\
+        u_1&u_2&\cdots & u_m&v\\
+        &&&&
+    \end{pmatrix}$
+means that the columns of this matrix are given by the vectors in the list $\{u_1, u_2, \hdots, u_m\}$ and we are augmenting, i.e. setting this system equal to, the vector $v$.
+
+\blank
+
+Here are some more nice facts about span:
+\begin{itemize}
+    \item Not every collection of $n$ vectors will span $\R^n$.
+    \item If $v$ is in $\text{span}\{u_1, 
+    \hdots, u_m\}$, then $\text{span}\{v, u_1, \hdots, u_m\}=\text{span}\{u_1, \hdots, u_m\}.$
+    \item If $m<n$, then no set of $m$ vectors $\{u_1, \hdots, u_m\}$ will span $\R^n.$
+    \item For $m \geq n$, to see if a set of $m$ vectors $\{u_1, \hdots, u_m\}$ spans $\R^n$ we form the matrix $\begin{pmatrix}
+        &&& \\
+        u_1 & u_2 & \cdots & u_m \\
+        &&&
+    \end{pmatrix}$ (notice that this matrix is \textbf{not} augmented) and put into RREF. If there are $n$ nonzero rows, then the vectors span.
+\end{itemize}
+
+\blank
+
+As one last note, it will become convenient to introduce some shorthand. We are now more comfortable with going between an augmented matrix and a system of equations. Now we will introduce the equation $\pmb{A\vec{x}=b}$, where $A$ is the matrix (\textbf{not} augmented) related to our system, $\vec{x}$ is the vector representing our variables, and $b$ is the augmentation vector.
+
+\begin{example}
+    If we have the linear system
+    \[ \begin{array}{cc}
+        10x_1 +8x_2&=18  \\
+         5x_1+6x_2&=31 \\
+         7x_1-x_2 &=3
+    \end{array},\]
+    then to write this as $A\vec{x}=b$, we need that
+    \[A = \begin{pmatrix}
+        10 & 8\\
+        5 & 6\\
+        7 & -1
+    \end{pmatrix}, \vec{x} = \begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix}, b = \begin{pmatrix}
+        18\\
+        31\\
+        3
+    \end{pmatrix}.\]
+\end{example}
+
+
+\section{Linear Independence}
+
+\textbook{Section 2.3}
+
+We have seen that the span of two nonzero vectors can be either a line or a plane. Intuitively, it seems "better" for two vectors to span a plane, which is a 2-dimensional object. There is a way to make this feeling more precise.
+
+\blank
+
+A collection of vectors $\{u_1, u_2, \hdots, u_m\}$ is called \textbf{linearly independent} if the only solution to the equation
+\[c_1u_1+c_2u_2+\hdots +c_mu_m=0\]
+is the trivial solution $\begin{pmatrix}
+    0\\
+    0\\
+    \vdots \\
+    0
+\end{pmatrix}$. If a set of vectors is not linearly independent, then we say it is \textbf{linearly dependent}.
+
+\begin{example}
+    The vectors $\left\{\begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        0\\
+        1
+    \end{pmatrix}\right\}$ are linearly independent. If
+    \[c_1\begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix}
+    +c_2 \begin{pmatrix}
+        0\\
+        1
+    \end{pmatrix}=
+    \begin{pmatrix}
+        0\\
+        0
+    \end{pmatrix},\]
+    then vector arithmetic tells us that
+    $\begin{pmatrix}
+        c_1\\
+        c_2
+    \end{pmatrix}
+    = \begin{pmatrix}
+        0\\
+        0
+    \end{pmatrix},$ and therefore $c_1=c_2=0$ is the only solution. Conversely, the vectors $\left\{\begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        3\\
+        0
+    \end{pmatrix}\right\}$ are linearly dependent. Again, we need to check the solutions to 
+    \[c_1\begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix}+c_2\begin{pmatrix}
+        3\\
+        0
+    \end{pmatrix}=\begin{pmatrix}
+        0\\
+        0
+    \end{pmatrix}.\] This tells us that $\begin{pmatrix}
+        c_1+3c_2\\
+        0
+    \end{pmatrix}=\begin{pmatrix}
+        0\\
+        0
+    \end{pmatrix},$ meaning we are looking at the solutions to $c_1+3c_2=0$. But there are infinitely many solutions to this equation! For instance, take $(1, -1/3)$ or $(3, -1)$. 
+\end{example}
+There are many ways to check if a set of vectors $\{u_1, \hdots, u_m\}$ is linearly dependent or not. The most important way is the one which uses all the tools we have been developing.
+\begin{enumerate}
+    \item Form the augmented matrix
+    \[\begin{pmatrix}[cccc|c]
+        &&&&0\\
+        u_1&u_2&\hdots&u_m&\vdots\\
+        &&&&0
+    \end{pmatrix}\]
+    \item Put the matrix into RREF (although, really, echelon form is enough)
+    \item If the only solution is the trivial solution, then $\{u_1, \hdots, u_m\}$ are linearly independent
+\end{enumerate}
+\begin{example}
+    Let's see if the vectors
+    \[\left\{\begin{pmatrix}
+        -1\\
+        4\\
+        -2\\
+        -3
+    \end{pmatrix}, \begin{pmatrix}
+        3\\
+        -13\\
+        7\\
+        7
+    \end{pmatrix}, \begin{pmatrix}
+        -2\\
+        1\\
+        9\\
+        -5
+    \end{pmatrix}\right\}\]are linearly independent. Let's form the augmented matrix and put it into RREF:
+    \[\begin{pmatrix}[ccc|c]
+        -1&3&-2&0\\
+        4&-13&1&0\\
+        -2&7&9&0\\
+        -3&7&-5&0
+    \end{pmatrix} \xrightarrow{clear \; below\;  pivot\; 1}
+    \begin{pmatrix}[ccc|c]
+        -1&3&-2&0\\
+        0&-1&-7&0\\
+        0&1&13&0\\
+        0&-2&1&0
+    \end{pmatrix}
+    \xrightarrow{clear \; below\; pivot\; 2}
+    \begin{pmatrix}[ccc|c]
+        -1&3&-2&0\\
+        0&-1&7&0\\
+        0&0&6&0\\
+        0&0&15&0
+    \end{pmatrix}.\]
+    From here, we can clear below the third pivot to get the matrix
+    \[\begin{pmatrix}[ccc|c]
+        -1&3&-2&0\\
+        0&-1&7&0\\
+        0&0&6&0\\
+        0&0&0&0
+    \end{pmatrix}.\]
+    The bottom row tells us that $6x_3=0$, hence $x_3=0$. By back substitution we can see that the only solution is $\begin{pmatrix}
+        0\\
+        0\\
+        0
+    \end{pmatrix}$,
+    so the vectors are linearly independent. We could also see this by saying that the bottom row tells us irrelevant information, and the rest of this matrix is in upper triangular form. Upper triangular matrices always have a unique solution, and the trivial solution is always a solution to a homogeneous system, and thus the only solution must be the trivial solution.
+\end{example}
+
+Here are some nice facts about linear independence.
+\begin{itemize}
+    \item Any set of vectors $\{u_1, \hdots, u_m, 0\}$ containing the zero vector is linearly dependent. To see this, note that we can always form the equation
+    \[0u_1+\hdots+0u_m+c \cdot 0=0\]
+    for any real number $c$. Since this is not the trivial solution, the vectors are not independent.
+    \item If $n<m$, then any set of vectors $\{u_1, \hdots, u_m\}$ in $\R^n$ is linearly dependent. Two vectors in $\R^2$ can span at most a plane, so choosing any third vector in $\R^2$ will not change the spanning set, for example.
+\end{itemize}
+
+Now, the equation defining linear independence $c_1u_1+\hdots+c_mu_m=0$ may seem very out of the blue, but it actually has a nice interpretation. Suppose that there is some nonzero real number $c_1$ such that the equation is true. Then, we can subtract $c_1u_1$ from both sides and get
+\[-c_1u_1=c_2u_2+\hdots+c_mu_m.\]
+In particular, we can divide both sides by $-c_1$ since we know it is nonzero to see
+\[u_1=(-c_2/c_1)u_1+\hdots (-c_m/c_1)u_m\]
+In other words, we have expressed $u_1$ as a linear combination of $\{u_2, \hdots, u_m\}$! Or, to better use our vocabulary, this shows that $u_1$ is in $\text{span}\{u_2, \hdots, u_m\}$. This leads us to the following:
+\begin{theorem}
+    A set of vectors $\{u_1, \hdots, u_m\}$ is linearly dependent if and only if one of the vectors is in the span of the others.
+\end{theorem}
+Notice that if one of $\{u_1, \hdots, u_m\}$ is in the span of the others, then \textit{each} is in the span of the others. 
+
+\blank
+
+We can also interpret the previous theorem using $Ax=b$ notation.
+\begin{theorem}
+    Let
+    \[A = \begin{pmatrix}
+        &&&\\
+        a_1&a_2&\hdots&a_n\\
+        &&&
+    \end{pmatrix}, x = \begin{pmatrix}
+        x_1\\
+        \vdots \\
+        x_n
+    \end{pmatrix}.\]
+    Then the set of column vectors $\{a_1, \hdots, a_n\}$ is linearly independent if and only if the only solution to $Ax=\vec{0}$ is $x=\vec{0}$.
+\end{theorem}
+
+\blank
+
+The direction of this course from here on will hinge on becoming comfortable with $Ax=b$ notation and will move away from systems of equations to working primarily with matrices. Let's start to dive into this notation. We should think of the equation $Ax=b$ in terms of the dot product. For example, if we are given
+\[\begin{pmatrix}
+    3&1\\
+    1&1\\
+    2&0
+\end{pmatrix}\begin{pmatrix}
+    x_1\\
+    x_2
+\end{pmatrix}=\begin{pmatrix}
+    4\\
+    6\\
+    2
+\end{pmatrix},\]
+then to recover the system of equations related to this we need to "dot the rows of $A$ with the column vector $x=\begin{pmatrix}
+    x_1\\
+    x_2
+\end{pmatrix}$". This gives us 
+\[\begin{array}{lc}
+   3x_1+x_2  &=4  \\
+    x_1+x_2 & =2 \\
+    2x_1 & =2
+\end{array}
+\]
+Moreover, if we're solving the equation $Ax=0$ then we have already seen that no row operation will ever change the 0 on the left hand side. From here on, we will probably just solve these systems by putting the matrix $A$ into RREF without referring to the other information.
+
+\blank
+
+It is not hard to see that the vectors $\left\{\begin{pmatrix}
+    1\\
+    0\\
+    0
+\end{pmatrix}, \begin{pmatrix}
+    1\\
+    1\\
+    0
+\end{pmatrix},\begin{pmatrix}
+    0\\
+    1\\
+    0
+\end{pmatrix}\right\}$ are linearly dependent. Thinking about this in terms of $Ax=b$, we are saying that there is some nonzero vector $\begin{pmatrix}
+    x_1\\
+    x_2\\
+    x_3
+\end{pmatrix}$ such that
+\[\begin{pmatrix}
+    1&1&0\\
+    0&1&1\\
+    0&0&0
+\end{pmatrix} \begin{pmatrix}
+    x_1\\
+    x_2\\
+    x_3
+\end{pmatrix} = \begin{pmatrix}
+    0\\
+    0\\
+    0
+\end{pmatrix}.\]
+Simple arithmetic shows us that
+\[\begin{pmatrix}
+    1\\
+    0\\
+    0
+\end{pmatrix}-
+\begin{pmatrix}
+    1\\
+    1\\
+    0
+\end{pmatrix}+\begin{pmatrix}
+    0\\
+    1\\
+    0
+\end{pmatrix} = \begin{pmatrix}
+    0\\
+    0\\
+    0
+\end{pmatrix}.\]
+In terms of $Ax=b$, this means that
+\[\begin{pmatrix}
+    1&1&0\\
+    0&1&1\\
+    0&0&0
+\end{pmatrix} \begin{pmatrix}
+    1\\
+    -1\\
+    1
+\end{pmatrix}=
+\begin{pmatrix}
+    0\\
+    0\\
+    0
+\end{pmatrix}.\] We can show this is true by following our multiplication rules:
+\[\begin{pmatrix}
+    1&1&0\\
+    0&1&1\\
+    0&0&0
+\end{pmatrix} \begin{pmatrix}
+    1\\
+    -1\\
+    1
+\end{pmatrix}= \begin{pmatrix}
+    1-1+0\\
+    0-1+1\\
+    0+0+0
+\end{pmatrix}=\begin{pmatrix}
+    0\\
+    0\\
+    0
+\end{pmatrix}.
+\]
+Here is the beginning of an ongoing unifying theorem. We will continually update this throughout the course.
+
+\begin{theorem}
+    \textbf{(Unifying Theorem v1)} Let $\mathcal{A}=\{v_1, \hdots, v_n\}$ be a set of vectors living in $\R^n$. Let $A = \begin{pmatrix}
+        &&\\
+        v_1&\hdots&v_n\\
+        &&
+    \end{pmatrix}$ be the associated matrix whose columns are the vectors of $\mathcal{A}$. Then, the following are equivalent:
+    \begin{enumerate}
+        \item $\mathcal{A}$ spans $\R^n$
+        \item The vectors in $\mathcal{A}$ are linearly independent
+        \item The equation $Ax=b$ has a unique solution for every vector $b$ in $\R^n$
+    \end{enumerate}
+\end{theorem}
+When I say that "the following are equivalent", I mean that if any of the items are true, then they all are true; conversely, if any of the items are false, then all of the items are false. This means that we can answer all of these questions in a single computation!
+\begin{example}
+    Let $v_1 = \begin{pmatrix}
+        1\\
+        7\\
+        -2
+    \end{pmatrix}, v_2=\begin{pmatrix}
+        3\\
+        0\\
+        1
+    \end{pmatrix}, v_3 = \begin{pmatrix}
+        5\\
+        2\\
+        -6
+    \end{pmatrix}$, and $A = \begin{pmatrix}
+        &&\\
+        v_1&v_2&v_3\\
+        &&
+    \end{pmatrix}$. To see if the columns of $A$ are linearly independent, we need to find all solutions to $c_1v_1+c_2v_2+c_3v_3=0$. We can do this by row reducing the matrix $A$:
+    \[\begin{pmatrix}
+        1&3&5\\
+        7&0&2\\
+        -2&1&-6
+    \end{pmatrix} \to \begin{pmatrix}
+        1&3&5\\
+        0&-21&-33\\
+        0&7&4
+    \end{pmatrix} \to \begin{pmatrix}
+        1&3&5\\
+        0&-21&-33\\
+        0&0&-21
+    \end{pmatrix}.\]
+    This matrix is in echelon form now, and since it is triangular, by the same logic as above the only solution to $Ax=0$ is the trivial solution. Thus, the vectors $\{v_1, v_2, v_3\}$ are linearly independent. By the unifying theorem, this also means that $\text{span}\{v_1, v_2, v_3\}=\R^3$ and that $Ax=b$ has a unique solution for every vector $b$ in $R^3.$ 
+\end{example}
+This example also highlights a nice fact: if the echelon form of a matrix is triangular, then the columns of the matrix are linearly independent.
+
+
+\section{Linear Transformations}
+
+\textbook{Section 3.1}
+
+We will once again shift perspective. We started this course by studying systems of linear equations. To be more concise, we then introduced the augmented matrix as a way to organize this information. The next chapter saw us dealing with the geometry of vectors. We saw that we could ask questions about span and linear independence of vectors and answer these questions by using matrices and linear algebra. Finally, we introduced the equation $Ax=b$. This equation is our taking off point for this section; in particular, we are going to start understanding how the matrix $A$ can act as function between Euclidean spaces and the effect this has on geometry.
+
+\blank
+
+A \textbf{linear transformation} is a function
+\[T:\R^n \to \R^m\]
+that inputs $n$ vectors from the \textbf{domain}, $\R^n$, and outputs $m$ vectors in the \textbf{codomain}, $\R^m$, such that for all vectors $u, v$ in $\R^n$ and each scalar $c$:
+\begin{itemize}
+    \item $T(u+v)=T(u)+T(v)$
+    \item $cT(v)=T(cv).$
+\end{itemize}
+The first bullet means that it doesn't matter whether we add out vectors before or after applying our function $T$, the result is still the same. A similar statement can be made for the second bullet. For any vector $v$ in $\R^n$, we call $T(v)$ the \textbf{image} of $v$ under $T$. The \textbf{range} of $T$, denoted $\text{range}(T)$, is the set of all vectors in $\R^m$ that get hit by the function $T$. To be more clear,
+\[\text{range}(T)=\{T(v)| v \; \text{in} \; \R^n\}.\]
+Now, let's say that a matrix $A$ is $m \times n$, meaning it has $m$ rows and $n$ columns.
+\begin{itemize}
+    \item $\begin{pmatrix}
+        2&0&3\\
+        1&0&1
+    \end{pmatrix}$ is $2\times 3$
+    \item $\begin{pmatrix}
+        3&0&4\\
+        0&3&2\\
+        0&0&1
+    \end{pmatrix}$ is $3 \times 3$
+\end{itemize}
+The equation $Ax$, where $x$ is some column vector, can be understood as a type of dot product:
+\[\begin{pmatrix}
+    2&0&3\\
+    1&0&1
+\end{pmatrix}\begin{pmatrix}
+    1\\
+    2\\
+    3
+\end{pmatrix}=\begin{pmatrix}
+    2+0+9\\
+    1+0+3
+\end{pmatrix}=\begin{pmatrix}
+    11\\
+    4
+\end{pmatrix}.\]
+Notice for any vectors $u, v$ and any scalar $c$ that $A(u+v)=Au+Av$ and $A(cv)=cAv$.
+\begin{example}
+Letting $A = \begin{pmatrix}
+    2&0&3\\
+    1&0&1
+\end{pmatrix}$, $u = \begin{pmatrix}
+    1\\
+    2\\
+    3
+\end{pmatrix}$, and $v = \begin{pmatrix}
+    3\\
+    0\\
+    -1
+\end{pmatrix}$, we can show that $A(u+v)= Au+Av$ directly.
+ \[\begin{pmatrix}
+        2&0&3\\
+        1&0&1
+    \end{pmatrix}\left(\begin{pmatrix}
+        1\\
+        2\\
+        3
+    \end{pmatrix} + \begin{pmatrix}
+        3\\
+        0\\
+        -1
+    \end{pmatrix}\right) = \begin{pmatrix}
+        2&0&3\\
+        1&0&1
+    \end{pmatrix}\begin{pmatrix}
+        4\\
+        2\\
+        2
+    \end{pmatrix} = \begin{pmatrix}
+        8+0+6\\
+        4+0+2
+    \end{pmatrix} = \begin{pmatrix}
+        14\\
+        6
+    \end{pmatrix} = \begin{pmatrix}
+        11\\
+        4
+    \end{pmatrix}+\begin{pmatrix}
+        3\\
+        2
+    \end{pmatrix}.\] We just showed that $\begin{pmatrix}
+        11\\
+        4
+    \end{pmatrix}=\begin{pmatrix}
+        2&0&3\\
+        1&0&1
+    \end{pmatrix}\begin{pmatrix}
+        1\\
+        2\\
+        3
+    \end{pmatrix}$, and moreover \[\begin{pmatrix}
+        2&0&3\\
+        1&0&1
+    \end{pmatrix}\begin{pmatrix}
+        3\\
+        0\\
+        -1
+    \end{pmatrix}=\begin{pmatrix}
+        6+0-3\\
+        3+0-1
+    \end{pmatrix}=\begin{pmatrix}
+        3\\
+        2
+    \end{pmatrix}.
+    \]
+    Similarly, we can show that $A(2u) = 2(Au)$
+    \[\begin{pmatrix}
+        2&0&3\\
+        1&0&1
+    \end{pmatrix}\left(2\begin{pmatrix}
+        1\\
+        2\\
+        3
+    \end{pmatrix}\right) = \begin{pmatrix}
+        2&0&3\\
+        1&0&1
+    \end{pmatrix}\begin{pmatrix}
+        2\\
+        4\\
+        6
+    \end{pmatrix}=\begin{pmatrix}
+        4+0+18\\
+        2+0+6
+    \end{pmatrix} = \begin{pmatrix}
+        22\\
+        8
+    \end{pmatrix} = 2\begin{pmatrix}
+        11\\
+        4
+    \end{pmatrix}\]
+\end{example}
+
+\blank
+The whole point of this is that we started with a vector in $\R^3$, applied our matrix $A$, and got a vector in $\R^2$, and the properties we described above hold. This can be summed up in the following way.
+
+\begin{theorem}
+    If $A$ is an $m\times n$ matrix, then $A$ defines a linear transformation $T_A:\R^n \to \R^m$, where $T_A(v)=Av$.
+\end{theorem}
+
+\begin{example}
+    Take the following matrix 
+    \[A = \begin{pmatrix}
+        1&-2&4\\
+        3&0&-5
+    \end{pmatrix}.\] This defines a linear transformation $T_A:\R^3 \to \R^2$. Let's do a few computations.
+    \begin{itemize}
+        \item $T_A\begin{pmatrix}
+            1\\
+            2\\
+            1
+        \end{pmatrix} = \begin{pmatrix}
+            1&-2&4\\
+            3&0&-5
+        \end{pmatrix}\begin{pmatrix}
+            1\\
+            2\\
+            1
+        \end{pmatrix} = \begin{pmatrix}
+            1-4+4\\
+            3+0-5
+        \end{pmatrix} = \begin{pmatrix}
+            1\\
+            -2
+        \end{pmatrix}$
+        \item $T_A\begin{pmatrix}
+            0\\
+            0\\
+            0
+        \end{pmatrix} = \begin{pmatrix}
+            1&-2&4\\
+            3&0&-5
+        \end{pmatrix} \begin{pmatrix}
+            0\\
+            0\\
+            0
+        \end{pmatrix} = \begin{pmatrix}
+            0\\
+            0
+        \end{pmatrix}$
+    \end{itemize}    
+    This last bullet point is more true generally: if $T$ is a linear transformation, then $T(\vec{0})=\vec{0}.$ We can also ask new questions. For example, is the vector $\begin{pmatrix}
+        3\\
+        4
+    \end{pmatrix}$ in the range of the linear transformation? Using the definition of $\text{range}(T)$, this is asking if can we find some vector $\begin{pmatrix}
+        x_1\\
+        x_2\\
+        x_3
+    \end{pmatrix}$ in $\R^3$ such that
+    \[\begin{pmatrix}
+        1&-2&4\\
+        3&0&-5
+    \end{pmatrix}\begin{pmatrix}
+        x_1\\
+        x_2\\
+        x_3
+    \end{pmatrix}=\begin{pmatrix}
+        3\\
+        4
+    \end{pmatrix}.\]
+    But we're familiar with this! This is an $Ax=b$ equation. to solve this, we put the corresponding augmented matrix into echelon form:
+    \[\begin{pmatrix}[ccc|c]
+        1&-2&4&3\\
+        3&0&-5&4
+    \end{pmatrix} \to \begin{pmatrix}[ccc|c]
+        1&-2&4&3\\
+        0&6&-17&-5
+    \end{pmatrix}\]
+    This is a consistent system! Thus, there is a solution, so there must be some vector $v$ in $\R^3$ such that $T_a(v)=\begin{pmatrix}
+        3\\
+        4
+    \end{pmatrix}$, meaning that $\begin{pmatrix}
+        3\\
+        4
+    \end{pmatrix}$ is in fact in $\text{range}(T).$ 
+\end{example}
+We could kind of see this last piece by inspecting the columns of the matrix $A$. More precisely, let $A = \begin{pmatrix}
+    &&&\\
+    v_1&v_2&\hdots&v_n\\
+    &&&
+\end{pmatrix}$ and let $T_A:\R^n \to \R^m$ be the associated linear transformation. Then:
+\begin{itemize}
+    \item a vector $w$ in $\R^m$ is in the range of $T_A$ if and only if the equation $Ax=w$ has a solution.
+    \item $\text{range}(T_A)=\text{span}\{T_A(v_1), T_A(v_2), \hdots, T_A(v_n)\}$
+\end{itemize}
+
+\blank
+
+
+We must be careful: not every function between Euclidean spaces is a linear transformation. For example, let $S:\R^3 \to \R^2$ be defined by \[S\begin{pmatrix}
+    x_1\\
+    x_2\\
+    x_3
+\end{pmatrix} = \begin{pmatrix}
+    x_1-3x_2\\
+    x_2x_3^2
+\end{pmatrix}.\]
+This is \textbf{not} a linear transformation! Notice that
+\[S\left(2 \cdot \begin{pmatrix}
+    1\\
+    2\\
+    3
+\end{pmatrix}\right)=S\begin{pmatrix}
+    2\\
+    4\\
+    6
+\end{pmatrix}=\begin{pmatrix}
+    2-3(6)\\
+    4(6)^2
+\end{pmatrix} =\begin{pmatrix}
+    -10\\
+    144
+\end{pmatrix},\] but when we compute this the other way,
+\[2\cdot S\begin{pmatrix}
+    1\\
+    2\\
+    3
+\end{pmatrix} = 2\begin{pmatrix}
+    1-3(2)\\
+    2(3)^2
+\end{pmatrix} = 2\begin{pmatrix}
+    -5\\
+    18
+\end{pmatrix} = \begin{pmatrix}
+    -10\\
+    36
+\end{pmatrix}.\]
+This shows that $S\left(2\cdot \begin{pmatrix}
+    1\\
+    2\\
+    3
+\end{pmatrix} \right)\neq 2\cdot S\begin{pmatrix}
+    1\\
+    2\\
+    3
+\end{pmatrix},$ and so $S$ is not a linear transformation.
+
+\blank
+
+Now, we can describe many types of linear transformations. Let's build some vocabulary on how to describe them. We say that a linear transformation $T:\R^n \to \R^m$ is:
+\begin{itemize}
+    \item \textbf{one-to-one} if for every vector $w$ in the codomain $\R^m$, there is at \textit{most} one vector $v$ in the domain $\R^n$ such that $T(v)=w$;
+    \item \textbf{onto} if for every vector $w$ in the codomain $\R^m$, there is at \textit{least} one vector $v$ in the domain $\R^n$ such that $T(v) = w.$
+\end{itemize}
+We should think of one-to-one linear transformations as the ones that "slide a copy of $\R^n$ into $\R^m$". The range of a one-to-one linear transformation may not be the whole codomain, but each vector in the range is mapped to be a unique vector in the domain. So, if $u \neq v$, then $T(u) \neq T(v).$ Conversely, we should think of onto linear transformations as the ones the "squish a copy of $\R^n$ onto $\R^m$". The range of an onto function is the whole codomain, but now we might have two different vectors $u\neq v$ such that $T(u)=T(v)$.
+
+\begin{theorem}
+    Let $A$ be an $m\times n$ matrix and $T_A:\R^n \to \R^m$ be the associated linear transformation $T_A(v)=Av$. Then:
+    \begin{itemize}
+        \item $T_A$ is one-to-one if and only if the columns of $A$ are linearly independent;
+        \item If $n>m$ then $T_A$ is \textbf{not} one-to-one;
+        \item $T_A$ is onto if and only if the columns of $A$ span $\R^m$;
+        \item If $n<m$ then $T_A$ is \textbf{not} onto.
+    \end{itemize}
+\end{theorem}
+
+The first bullet point gives us a nice way to check one-to-one. The recall that a set of vectors is linearly independent if and only if the only solution to the equation $c_1v_1+\hdots +c_nv_n=0$ is the trivial solution. In our new language, this means that to check if a linear transformation is one-to-one, we only need to check that the only solution to $T(v)=0$ is $v=0.$
+
+\begin{example}
+    Consider the linear transformation $T:\R^2 \to \R^3$ defined by $T\begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix}= \begin{pmatrix}
+        x_1\\
+        x_2\\
+        0
+    \end{pmatrix}.$ Can we write this as a matrix? Yes! Since this is a transformation from $\R^2$ to $\R^3$, we know that such a matrix would need $2$ columns and $3$ rows, so it would look like
+    \[ A = \begin{pmatrix}
+        a_{11} & a_{12} \\
+        a_{21} & a_{22} \\
+        a_{31} & a_{32}
+    \end{pmatrix}.\]
+    We can figure out the coefficients of this matrix by remembering how matrix multiplication works! By how this linear transformation is defined, we know that \[A\begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix} = \begin{pmatrix}
+        a_{11} & a_{12} \\
+        a_{21} & a_{22} \\
+        a_{31} & a_{32}
+    \end{pmatrix} \begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix}= \begin{pmatrix}
+        a_{11}x_1 + a_{12}x_2 \\
+        a_{21}x_1 + a_{22}x_2 \\
+        a_{31}x_1 + a_{32}x_2
+    \end{pmatrix} = T\begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix} = \begin{pmatrix}
+        x_1\\
+        x_2\\
+        0
+    \end{pmatrix}.\]
+    This relation has to hold for any vector we choose. Let's test a few. If we plug in $\begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix}$, we get that
+    \[\begin{pmatrix}
+        a_{11} & a_{12} \\
+        a_{21} & a_{22} \\
+        a_{31} & a_{32}
+    \end{pmatrix}\begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix} = \begin{pmatrix}
+        a_{11}\\
+        a_{21}\\
+        a_{31}
+    \end{pmatrix} = \begin{pmatrix}
+        1\\
+        0\\
+        0
+    \end{pmatrix}.\]
+    This tells us that $a_{11}=1$, $a_{21} = 0$, and $a_{31}=0$. Now, if we plug in the vector $\begin{pmatrix}
+        0\\
+        1
+    \end{pmatrix}$ we get
+    \[\begin{pmatrix}
+        a_{11} & a_{12} \\
+        a_{21} & a_{22} \\
+        a_{31} & a_{32}
+    \end{pmatrix}\begin{pmatrix}
+        0\\
+        1
+    \end{pmatrix} = \begin{pmatrix}
+        a_{12} \\
+        a_{22} \\
+        a_{32}
+    \end{pmatrix} = \begin{pmatrix}
+        0\\
+        1\\
+        0
+    \end{pmatrix}.\]
+    This tells us that $a_{12}=0$, $a_{22}=1$, and $a_{32}=0$. This is everything we need! These two computations tell us the whole matrix:
+    \[A = \begin{pmatrix}
+        1&0\\
+        0&1\\
+        0&0
+    \end{pmatrix}.\] The columns of this matrix are linearly independent (check this!) so this linear transformation is one-to-one; and since $2 <3$, it is not onto. Just for a sanity check that this matrix actually does what we want, we can observe that for any vector $\begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix}$:
+    \[\begin{pmatrix}
+        1 & 0\\
+        0 & 1\\
+        0&0
+    \end{pmatrix}\begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix}=\begin{pmatrix}
+        x_1\\
+        x_2\\
+        0
+    \end{pmatrix}.\]
+\end{example}
+
+\blank
+
+In fact, the method just illustrated gives you a recipe to associate to each linear transformation $\R^n \to \R^m$ an $m \times n$ matrix! Earlier we showed that to any matrix $A$ we have a linear transformation $T_A:\R^n \to \R^m$ defined by $T_A(v) = Av$; this tells us the opposite is true.
+
+\[\left\{\text{Matrices of size } m \times n\right\} \longleftrightarrow \left\{ \text{linear transformations }T:\R^n \to R^m\right\}\]
+
+Altogether, we have a nice new way to phrase the Unifying Theorem!
+
+\begin{theorem}
+    \textbf{(Unifying Thereom v2} Let $\mathcal{A} = \{v_1, \hdots, v_n\}$ be a set of vectors living in $\R^n$, and let $A = \begin{pmatrix}
+        &&\\
+        v_1&\hdots&v_n\\
+        &&
+    \end{pmatrix}$
+    be the associated matrix whose columns are the vectors of $\mathcal{A}$. Then, the following are equivalent:
+    \begin{enumerate}
+        \item $\mathcal{A}$ spans $\R^n$
+        \item The vectors in $\mathcal{A}$ are linearly independent
+        \item The equation $Ax=b$ has a unique solution for every vector $b$ in $\R^n$.
+        \item The linear transformation $T_A$ is one-to-one
+        \item The linear transformation $T_A$ is onto.
+    \end{enumerate}
+\end{theorem}
+
+
+\section{Matrix Algebra}
+
+\textbook{Section 3.2}
+
+Just as how we introduced vectors and developed algebra to deal with them, last section we introduced matrices as a way to represent linear transformations, and now we will develop their algebra. This is a lot like the algebra of real numbers and vectors, just with a little more bookkeeping.
+
+\blank
+
+Given two matrices $A$ and $B$ of the same dimensions, we can add them together and form the sum $A+B$ by simply adding in each component.
+
+\begin{example}
+    If $A = \begin{pmatrix}
+        3&1&4\\
+        2&6&2
+    \end{pmatrix}$ and $B = \begin{pmatrix}
+        5&2&3\\
+        9&0&0
+    \end{pmatrix},$ then
+    \[ A+B = \begin{pmatrix}
+        3+5&1+2&4+3\\
+        2+9&6+0&2+0
+    \end{pmatrix} = \begin{pmatrix}
+        8&3&7\\
+        11&6&2
+    \end{pmatrix}.\]
+\end{example}
+Just like we cannot add vectors that have a different number of coordinates, we cannot add matrices that do not have the same dimensions. Similarly, if we have any scalar $c$, then we can form the matrix $cA$ by multiplying each component of the matrix by c.
+
+\begin{example}
+    Taking the same $A$ as before, we can form the matrix
+    \[3A = 3\begin{pmatrix}
+        3&1&4\\
+        2&6&2
+    \end{pmatrix} = \begin{pmatrix}
+        3(3)&3(1)&3(4)\\
+        3(2)&3(6)&3(2)
+    \end{pmatrix} = \begin{pmatrix}
+        9&3&12\\
+        6&18&6
+    \end{pmatrix}\]
+\end{example}
+Matrix algebra follows a lot of the same rules that usual algebra and vector algebra follow. They can be summed up by the following theorem.
+
+\begin{theorem}
+    Let $A$, $B$, and $C$ be $m \times n$ matrices, $0_{mn}$ the $m \times n$ matrix with 0 in every component, and $c$ and $d$ scalars. Then:
+    \begin{enumerate}
+        \item $A+B=B+A$
+        \item $c(A+B) = cA+cB$
+        \item $(c+d)A = cA+dA$
+        \item $(A+B)+C = A+(B+C)$
+        \item $c(dA) = (cd)A$
+        \item $A+0_{mn} = A$
+    \end{enumerate}
+\end{theorem}
+What this theorem is telling us is that \textbf{matrix addition is very similar to real number addition.} We have the usual commutativity, distributivity, associativity, and identity laws, and so doing solving equations like $3A-2B=C$ is performed by rinsing and repeating the usual methods in each component of the matrix.
+
+\blank
+
+This is where the analogy stops. \textbf{Matrix multiplication is very different from regular multiplication.} To define matrix multiplication it is important that we remove ourselves from this comparison to normal algebra and recognize that something different is occurring. The inspiration here comes from multiplying a matrix by a vectors, which was modeled by the dot product:
+\[\begin{pmatrix}
+    2&1\\
+    4&3
+\end{pmatrix}\begin{pmatrix}
+    1\\
+    2
+\end{pmatrix} = \begin{pmatrix}
+    2(1)+1(2)\\
+    4(1)+3(2)
+\end{pmatrix} = \begin{pmatrix}
+    4\\
+    10
+\end{pmatrix}.\]
+
+
+To form $Ax$ where $A$ is a matrix and $x$ is a vector, we need to check a few things.
+\begin{enumerate}
+    \item We need that the number of columns of the matrix $A$  is equal to the number of rows, or entries, of $x$.
+    \item To form the product $Ax$, we take the dot product of the rows of $A$ with the vector $x.$
+\end{enumerate}
+
+Matrix multiplication is a generalization of this. Given a matrix $A$ and a matrix $B$, then to multiply them and form $AB$ we need to, again, check a few things.
+\begin{enumerate}
+    \item We need that the number of columns of $A$ is equal to the number of rows of $B$.
+    \item To form the product $AB$, we take the dot product of the rows of $A$ with the columns of $B$.
+\end{enumerate}
+
+This is a little opaque, and the process is better learned through examples.
+
+\begin{example}
+    Suppose we take $A = \begin{pmatrix}
+        2&1&3\\
+        0&1&6
+    \end{pmatrix}$ and $B = \begin{pmatrix}
+        -2&0\\
+        1&2\\
+        0&3
+    \end{pmatrix}$. To multiply these matrices, we first need to check that the dimensions line up. Indeed, $A$ has 3 columns and $B$ has 3 rows so we can actually form the product. To do so, we do this dot product construction. In the top left corner we have the dot product of the first row of $A$ with the first column of $B$, which is 
+    \[2(-2)+1(1)+3(0) = -4+1 = -3\]
+    In the next slot down, so the first column and the second row, we move down a row in $A$, taking the dot product of the second row of $A$ with the first row of $B$, which is
+    \[0(-2)+1(1)+6(0) = 1.\] 
+    Notice that now, there are no more rows of $A$ to go down! This tells us that the number of rows of $AB$ is equal to the number of rows of $A$. To get to the next entry of the product, let's go back to the first row of $A$ and now over to the second column of $B$. The dot product here is 
+    \[2(0)+1(2)+3(3) = 2+9=11.\]
+    Next, let's go down a row again. The dot product of the second row of $A$ with the second column of $B$ is
+    \[0(0)+1(2)+6(3) = 2+18 = 20.\]
+    We've hit the bottom of $A$ again, so to continue this process we need to go to the top and to the next column of $B$. But there are no more columns of $B$, so we are done! All in all, we have computed the following:
+    \[AB = \begin{pmatrix}
+        2&1&3\\
+        0&1&6
+    \end{pmatrix} B = \begin{pmatrix}
+        -2&0\\
+        1&2\\
+        0&3
+    \end{pmatrix} = \begin{pmatrix}
+        -3 & 11\\
+        1 & 20
+    \end{pmatrix} \]
+\end{example}
+
+More generally, if $A$ is an $m \times k$ matrix and $B$ is a $k \times n$ matrix, then $AB$ is an $m \times n$ matrix. Even better, if we can write $B = \begin{pmatrix}
+    b_1 & b_2 & \hdots & b_n
+\end{pmatrix}$ where the $b$'s are the column vectors of $B$, then we have that $AB = \begin{pmatrix}
+    Ab_1 & Ab_2 & \hdots & Ab_n
+\end{pmatrix}$; this means that the columns of $AB$ are obtained by applying $A$ to the columns of $B$.
+
+\blank
+
+A special matrix that will play an important role in matrix multiplication is the \textbf{identity matrix} $I_n$. The identity matrix is a square matrix (meaning $n \times n$) with a 1 on each main diagonal entry and 0 elsewhere.
+
+\begin{example}
+    \[I_2 = \begin{pmatrix}
+        1&0\\
+        0&1
+    \end{pmatrix}, I_3 = \begin{pmatrix}
+        1&0&0\\
+        0&1&0\\
+        0&0&1
+    \end{pmatrix}, I_4 = \begin{pmatrix}
+        1&0&0&0\\
+        0&1&0&0\\
+        0&0&1&0\\
+        0&0&0&1
+    \end{pmatrix}, \text{etc.}\]
+\end{example}
+
+Now we can define some properties of matrix multiplication. 
+
+\begin{theorem}
+    Let $A$, $B$, and $C$ be $n \times n$ matrices and $s$ a scalar.
+    \begin{enumerate}
+        \item $A(BC) = (AB)C$
+        \item $A(B+C) = AB+AC$
+        \item $(A+B)C = AC + AC$
+        \item $s(AB) = (sA)B = A(sB)$
+        \item $AI_n = I_nA = A$
+    \end{enumerate}
+\end{theorem}
+
+The most important thing to notice here is that while some properties seem familiar, there is a glaring omission: \textbf{matrix multiplication is not commutative!!} In general, $AB \neq BA$.
+
+\begin{example}
+    Let $A = \begin{pmatrix}
+        1&2\\
+        3&6
+    \end{pmatrix}$ and $B = \begin{pmatrix}
+        -4&6\\
+        2&-3
+    \end{pmatrix}$. Then we can compute:
+    \[AB = \begin{pmatrix}
+        1&2\\
+        3&6
+    \end{pmatrix}\begin{pmatrix}
+        -4&6\\
+        2&-3
+    \end{pmatrix} = \begin{pmatrix}
+        0&0\\
+        0&0
+    \end{pmatrix}, \text{while } BA = \begin{pmatrix}
+        -4&6\\
+        2&-3
+    \end{pmatrix}\begin{pmatrix}
+        1&2\\
+        3&6
+    \end{pmatrix} = \begin{pmatrix}
+        -14&28\\
+        -7&-14
+    \end{pmatrix}.\]
+    This example gives an instance where not only $AB \neq BA$, but also where the product of two nonzero matrices is 0! Matrix multiplication is a place where one needs to be very careful.
+\end{example}
+
+Another new operation we will define is the \textbf{transpose} of a matrix, denoted $A^T$. This is formed by taking a matrix $A$ and swapping the rows with the columns. Visually, this is like flipping the matrix along the main diagonal.
+
+\begin{example}
+    If $A = \begin{pmatrix}
+        1&2\\
+        4&0\\
+        6&3
+    \end{pmatrix}$, then $A^T = \begin{pmatrix}
+        1&4&6\\
+        2&0&3
+    \end{pmatrix}$. If $B = \begin{pmatrix}
+        1&2\\
+        2&1
+    \end{pmatrix}$, then $B^T = \begin{pmatrix}1&2\\
+    2&1\end{pmatrix}$. We call a matrix which is equal to a transpose a \textbf{symmetric matrix}: notice that a symmetric matrix is necessarily square.
+\end{example}
+
+The transpose also has a lot of nice properties.
+\begin{enumerate}
+    \item $(A+B)^T = A^T+B^T$
+    \item $(sA)^T = s(A^T)$
+    \item $(AB)^T = B^TA^T$
+    \item $(A^T)^T = A$
+\end{enumerate}
+Property 3 here may seem a little strange and unintuitive: you should work out a few examples to convince yourself that is true.
+
+\begin{example}
+    Let $A = \begin{pmatrix}
+        2&3\\
+        4&1\\
+        0&5
+    \end{pmatrix}$ and $B = \begin{pmatrix}
+        2&-1&1\\
+        1&0&0
+    \end{pmatrix}$. Then we can compute and compare.
+    \[(AB)^T = \left(\begin{pmatrix}
+        2&3\\
+        4&1\\
+        0&5
+    \end{pmatrix}\begin{pmatrix}
+        2&-1&1\\
+        1&0&0
+    \end{pmatrix}\right)^T =  \begin{pmatrix}
+        7&-2&2\\
+        9&-4&4\\
+        5&0&0    
+    \end{pmatrix}^T = \begin{pmatrix}
+        7&9&5\\
+        -2&-4&0\\
+        2&4&0
+    \end{pmatrix}.\]
+    From the other perspective,
+    \[B^TA^T = \begin{pmatrix}
+        2&1\\
+        -1&0\\
+        1&0
+    \end{pmatrix}\begin{pmatrix}
+        2&4&0\\
+        3&1&5
+    \end{pmatrix} = \begin{pmatrix}
+        7&9&5\\
+        -2&-4&0\\
+        2&4&0
+    \end{pmatrix}.\]
+\end{example}
+
+
+Now that we have defined matrix multiplication, we can talk about raising a matrix to some exponent. That is, we can define $A^n = A\cdot A \cdots A$, where we multiply $A$ by itself $n$-times. Notice that we can only raise a matrix to a power if it is a square matrix: otherwise, we can't even form $A^2$! 
+
+\blank
+
+There are some classes of matrices that behave very nicely with respect to exponentiation. We say that a square matrix $A$ is
+\begin{itemize}
+    \item \textbf{upper-triangular} if it has all 0s below the main diagonal:
+    \[\begin{pmatrix}
+        a_{11}&a_{12}&\hdots & a_{1n}\\
+        0&a_{22} & \hdots & a_{2n}\\
+        \vdots &  & \ddots &\vdots\\
+        0 & 0 & \hdots & a_{nn}
+    \end{pmatrix}\]
+    \item \textbf{lower-triangular} if it has all 0s above the main diagonal:
+    \[\begin{pmatrix}
+        a_{11}&0&\hdots&0\\
+        a_{21}&a_{22}&\hdots &0\\
+        \vdots & & \ddots & \vdots \\
+        a_{n1} & a_{n2} & \hdots & a_{nn}
+    \end{pmatrix}\]
+    \item \textbf{diagonal} if its only nonzero entries are along the main diagonal:
+    \[\begin{pmatrix}
+        a_{11}&0&\hdots&0\\
+        0&a_{22}&\hdots&0\\
+        \vdots& &\ddots& \vdots\\
+        0&0&\hdots&a_{nn}
+    \end{pmatrix}\]
+\end{itemize}
+Notice that the transpose of any upper-triangular matrix is a lower-triangular matrix and vice versa.
+
+\begin{theorem}
+    If a square matrix $A$ is upper triangular, then so are all of its powers $A^n$. If a square matrix $B$ is lower triangular, then so are all of its powers $B^n$. Finally, if a square matrix $C$ is diagonal, then so are all of its powers $C^n$. 
+\end{theorem}
+
+
+\section{Inverses}
+
+
+\textbook{Section 3.3}
+
+Now that we've defined matrix multiplication and seen how the identity matrix serves like a multiplicative identity, we can ask a reasonable question: given a matrix $A$, when does there exist another matrix $B$ such that $AB =BA = I_n$? 
+
+\blank
+
+This is a question well suited geometrically. Take the $2 \times 2$ matrix $A=\begin{pmatrix}
+    2&1\\
+    1&2
+\end{pmatrix}$. We have seen that this gives rise to a linear transformation $T_A:\R^2 \to \R^2$, where $T_A(v) = Av$. For instance, we know that $T_A\begin{pmatrix}
+    1\\
+    0
+\end{pmatrix} = \begin{pmatrix}
+    2\\
+    1
+\end{pmatrix}$. An inverse to this matrix $A$, or an inverse to this function $T_A$, would take $\begin{pmatrix}
+    2\\
+    1
+\end{pmatrix}$ back to $\begin{pmatrix}
+    1\\
+    0
+\end{pmatrix}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale = .6]{inverse.png}
+    \caption{$T_A$ takes the red vector to the blue vector; an inverse function would take the blue vector back to the red vector.}
+    \label{fig:enter-label}
+\end{figure}
+The main goal of this section is to figure out when such an inverse can exist and how to compute it.
+
+\blank
+
+A linear transformation $T_A:\R^n \to \R^m$ is \textbf{invertible} if
+\begin{itemize}
+    \item $n = m$, meaning that $T_A:\R^n \to \R^n$
+    \item $T_A$ is both one-to-one and onto.
+\end{itemize}
+The second condition is what we intuitively want to be true, and it actually forces the dimension condition above. If we have a function $T:\R^n \to \R^m$, then to be an inverse $T^{-1}:\R^m \to \R^m$, we want the function to be defined on all of $\R^m$; this forces $T$ to be onto. Additionally, we want an easy way to define this function. If both $T(v)=T(u)=w$, then there is no unique way to define $T^{-1}(w)$; we could choose either $T^{-1}(w)=v$ or $T^{-1}(w)=u$. This forces $T$ to be one-to-one! And, in fact, if a linear transformation is both one-to-one and onto, then the dimensions of the domain and codomain must agree. Notice that this inverse function is automatically going to be a linear transformation as well.
+
+\blank
+
+Back to matrices, we say that a matrix $A$ is \textbf{invertible} if
+\begin{itemize}
+    \item $A$ is a square matrix
+    \item The columns of $A$ are linearly independent.
+\end{itemize}
+
+The first item exactly says that the $T_A:\R^n \to \R^n$, which was the first item above in the linear transformations version. The second item follows from the unifying theorem! If such an inverse exists, we denote it by $A^{-1}.$ It is a good exercise to convince yourself that if an inverse exists, then it is unique. Some texts will use the term \textbf{nonsingular} when referring to a matrix which has an inverse; we will use the word invertible.
+
+\begin{example}
+    Let $A = \begin{pmatrix}
+        1&2&-1\\
+        2&5&-1\\
+        1&2&0
+    \end{pmatrix}$. To check if this matrix is invertible, we must check that it is a square matrix and that its columns are linearly independent. The first is obviously true. To check the second condition, we must row reduce this matrix and see if we get a pivot in every column.
+    \[\begin{pmatrix}
+        1&2&-1\\
+        2&5&-1\\
+        1&2&0 \end{pmatrix} \to  \begin{pmatrix}
+        1&2&-1\\
+        0&1&1\\
+        0&0&1
+    \end{pmatrix}\]
+    Since this matrix is square and its echelon form has a pivot in every column, this matrix is indeed invertible.
+\end{example}
+
+\blank
+
+The example above shows us that determining \textit{if} a square matrix is invertible is not very difficult or unfamiliar, since row-reduction is the technique we have used time and time again to answer any question that pops up. There is an issue that has not been addressed: how do we actually compute $A^{-1}?$ Luckily, there is an algorithm for this.
+
+\blank
+
+To compute the inverse to am $n \times n$ square matrix $A$, do the following procedure:
+\begin{itemize}
+    \item Form the augmented matrix $(A|I_n)$, where $I_n$ is the identity matrix; that is to say, if \[A = \begin{pmatrix}
+        a_{11} &\hdots & a_{1n}\\
+        \vdots & \ddots & \vdots \\
+        a_{n1} & \hdots & a_{nn}
+    \end{pmatrix},\]
+    then we form the augmented matrix \[\begin{pmatrix}[ccc|ccc]
+        a_{11} & \hdots & a_{1n} & 1 & \hdots & 0\\
+        \vdots & \ddots & \vdots & \vdots & \ddots & \vdots \\
+        a_{n1} & \hdots & a_{nn} & 0 & \hdots & 1
+    \end{pmatrix}\]
+
+    \item Put the matrix $A$ into reduced row echelon form, carrying over those operations to the right hand side of the augmented matrix as well.
+    \item The end result is $(I_n|A^{-1})$.
+\end{itemize}
+
+The last bullet point needs some explaining. This says that, if your matrix is invertible, then its reduced row echolon form must be the identity matrix, and on the right hand side of this augmented thing we have the inverse matrix $A^{-1}$. We can think of the row operations we do to take $A$ and put it into RREF as undoing the geometry that $A$ does as a linear transformation, which is why we end up with the inverse on the other side. Another important point here is that if we attempt this procedure and don't end up with the identity matrix on the left side, then our matrix $A$ must not have been invertible to begin with! So, this algorithm is really a catch all. It tells us if our matrix is invertible, \textbf{and} it computes the inverse.
+
+\begin{example}
+    We saw above that the matrix $A = \begin{pmatrix}
+        1&2&-1\\
+        2&5&-1\\
+        1&2&0
+    \end{pmatrix}$ is invertible; let's compute the inverse!
+    \[\begin{pmatrix}[ccc|ccc]
+        1&2&-1&1&0&0\\
+        2&5&-1&0&1&0\\
+        1&2&0&0&0&1
+    \end{pmatrix} \to \begin{pmatrix}[ccc|ccc]
+        1&2&-1&1&0&0\\
+        0&1&1&-2&1&0\\
+        0&0&1&-1&0&1
+    \end{pmatrix} \] 
+    \[\to \begin{pmatrix}[ccc|ccc]
+        1&0&-3&5&-2&0\\
+        0&1&1&-2&1&0\\
+        0&0&1&-1&0&1
+    \end{pmatrix} \to \begin{pmatrix}[ccc|ccc]
+        1&0&0&2&-2&3\\
+        0&1&0&-1&1&-1\\
+        0&0&1&-1&0&1
+    \end{pmatrix}\]
+    This computation tells us that the matrix on the right side is our inverse, meaning $A^{-1}=\begin{pmatrix}
+        2&-2&3\\
+        -1&1&-1\\
+        -1&0&1
+    \end{pmatrix}$. One thing that is nice about these calculations is that you can check your answer! We know that $AA^{-}=I_n$, so we can multiply these matrices and check that we do get the identity matrix back.
+    \[AA^{-1} = \begin{pmatrix}
+        1&2&-1\\
+        2&5&-1\\
+        1&2&0
+    \end{pmatrix}\begin{pmatrix}
+        2&-2&0\\
+        -1&1&0\\
+        -1&0&0
+    \end{pmatrix} = \begin{pmatrix}
+        1&0&0\\
+        0&1&0\\
+        0&0&1
+    \end{pmatrix}\]
+    We did it!
+\end{example}
+
+Obviously these computations can get pretty long and complicated. Let's do a small example that highlights a nice fact.
+
+\begin{example}
+    Is the matrix $A = \begin{pmatrix}
+        1&3\\
+        2&5
+    \end{pmatrix}$ invertible? Remember that we can answer this and, if true, compute the inverse in one fell swoop now. Let's run the algorithm:
+    \[\begin{pmatrix}[cc|cc]
+        1&3&1&0\\
+        2&5&0&1
+    \end{pmatrix} \to \begin{pmatrix}[cc|cc]
+        1&3&1&0\\
+        0&-1&-2&1
+    \end{pmatrix} \to \begin{pmatrix}[cc|cc]
+        1&0&-5&3\\
+        0&1&2&-1
+    \end{pmatrix}\]
+    Since the left side is the identity matrix, we know that $A$ is invertible, and that $A^{-1} = \begin{pmatrix}
+        -5&3\\
+        2&-1
+    \end{pmatrix}$. Notice that this is similar to $A$ itself, just with some negative signs and some entries flipped. This is not a coincidence!
+\end{example}
+
+\blank
+
+\begin{theorem}
+    \textbf{(Quick Formula for 2 by 2 inverses)}
+    If a matrix $A = \begin{pmatrix}
+        a&b\\
+        c&d
+    \end{pmatrix}$ is invertible, then its inverse is given by
+    \[A^{-1} = \frac{1}{ad-bc}\begin{pmatrix}
+        d&-b\\
+        -c&a
+    \end{pmatrix}\]
+\end{theorem}
+
+
+\section{Subspaces}
+
+\textbook{Section 4.1}
+
+Something we have done a few times is, given a matrix $A$, finding the solution set to the equation $Ax=0$.
+
+\begin{example}
+    If $A = \begin{pmatrix}
+        1&1\\
+        1&1
+    \end{pmatrix}$, then to find the solutions to $Ax=0$, we put $A$ into its echelon form. This is not too bad:
+    \[\begin{pmatrix}
+        1&1\\
+        1&1
+    \end{pmatrix} \to \begin{pmatrix}
+        1&1\\
+        0&0
+    \end{pmatrix},\] we see that there is only one free variable, and that the solution set is \[\left\{\begin{pmatrix}
+        -s_1\\
+        s_1
+    \end{pmatrix}: s_1 \in \R\right\}.\]
+    Notice that this is very easy to draw: this is a line in $\R^2$! More precisely, this is the line $y=-x$, which contains the origin, and we can write this line as $\text{span}\left\{\begin{pmatrix}
+        1\\
+        -1
+    \end{pmatrix}\right\}.$
+\end{example}
+
+Another thing we can do, kind of the flipside to the above story, is determine the range of a linear transformation.
+
+\begin{example}
+    Let $T:\R^2 \to \R^2$ be defined by $T\begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix} = \begin{pmatrix}
+        x_1+x_2\\
+        x_1+x_2
+    \end{pmatrix}.$ By definition, any vector in the range of this linear transformation has its $x_1$-coordinate equal to its $x_2$-coordinate. We also know that for any vector $\begin{pmatrix}
+        x\\
+        x
+    \end{pmatrix}$ of this form, there is a vector $v$ such that $T(v)=\begin{pmatrix}
+        x\\
+        x
+    \end{pmatrix}$; one example would be $v = \begin{pmatrix}
+        x\\
+        0
+    \end{pmatrix}$. All together, this tells us that the range of $T$ is 
+    \[\left\{\begin{pmatrix}
+        x_1\\
+        x_2
+    \end{pmatrix}: x_1=x_2\right\} = \text{span}\left\{\begin{pmatrix}
+        1\\
+        1
+    \end{pmatrix}\right\}\]. 
+    This looks like the line $y=x$ in $\R^2$; again, notably, it can be written as the span of a vector and contains the origin.
+\end{example}
+
+These two objects of interest are examples of \textbf{subspaces}. Explicitly, a subspace of $\R^n$ is a set $S$ of vectors in $\R^n$ such that
+\begin{itemize}
+    \item The zero vector $0$ is in $S$
+    \item If $u$ and $v$ are vectors in $S$, then their sum $u+v$ is also in $S$ (we say that $S$ is closed under vector addition)
+    \item If $v$ is in $S$ and $c$ is any scalar, then $cv$ is also in $S$ (we say that $S$ is closed under scalar multiplication).
+\end{itemize}
+
+Together, the second two conditions for a subspace say that $S$ is closed under linear combination. So, while this definition might feel abstract, it is actually just unifying some of our previous definitions. Additionally, we have already seen many examples of subspaces.
+
+\begin{example}
+    \begin{itemize}
+        \item The solution set to a homogeneuos system is a subspace. This is the same as finding the solutions to $Ax=0$.
+        \item The range of a linear transformation.
+        \item The set $S = \{0\}$ which only contains the 0 vector.
+        \item Any line going through the origin.
+        \item Any plane containing the origin.
+    \end{itemize}
+\end{example}
+
+The last two examples here are what we should thinking of when we think of a subspace: a subspace looks like the span of some vectors.
+
+\begin{theorem}
+    If $\{v_1, \hdots, v_m\}$ are a set of vectors in $\R^n$, then $\text{span}\{v_1, \hdots, v_m\}$ is a subspace of $\R^m$
+\end{theorem}
+
+We are so interested in the motivating examples that we have special names for these subspaces.
+
+Given a matrix $A$ and its linear transformation $T_A:\R^n \to \R^m$, 
+\begin{itemize}
+    \item the solution set to $Ax=0$ is called the \textbf{kernel} of $A$, denoted $\text{ker}(A)$. It is a subspace of the domain $\R^n$.
+    \item the range of the matrix is called the \textbf{image} of $A$, denote $\text{im}(A)$. It is a subspace of the codomain $\R^m$.
+\end{itemize}
+
+\section{Basis and Dimension}
+
+\textbook{Section 4.2}
+
+Now that we have defined what subspaces are, we want to be able to describe them efficiently. We know that subspaces "look like" the span of a set of vectors. What is a way to make this precise?
+
+\begin{example}
+    Take the $xy$-plane in $\R^3$. This is certainly a subspace of $\R^3$, since we can write it as $ \text{span}\left\{\begin{pmatrix}
+        1\\
+        0\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        0\\
+        1\\
+        0
+    \end{pmatrix}\right\}$ and the span of a set of vectors is a subspace. However, we could also throw in any other vector living in the $xy$-plane to the above list and still get a set that spans. For example, \[\text{span}\left\{\begin{pmatrix}
+        1\\
+        0\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        0\\
+        1\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        1\\
+        -3\\
+        0
+    \end{pmatrix}\right\} = \text{span}\left\{\begin{pmatrix}
+        1\\
+        0\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        0\\
+        1\\
+        0
+    \end{pmatrix}\right\}.\]
+    But something feels "wrong" about the second way. We were already capturing the subspace with the first two vectors. There wasn't really a reason to add in the third. The key takeaway is that the first set of vectors was linearly independent, while the second was dependent.
+\end{example}
+
+A \textbf{basis} for a subspace $S$ of $\R^n$ is a set of vectors $\{v_1, \hdots, v_m\}$ in $S$ such that
+\begin{itemize}
+    \item span$\{v_1, \hdots, v_n\} = S$
+    \item the set of vectors $\{v_1, \hdots v_n\}$ is linearly independent
+\end{itemize}
+A basis is a minimal spanning set for a subspace, like a set of building blocks or "directions" to go in. 
+
+\blank
+
+Suppose that $\mathcal{B} = \{v_1, \hdots, v_m\}$ is a basis for a subspace $S$ of $\R^n$. Since $\mathcal{B}$ spans $S$, we know that for any vector $u$ in $S$ there is some linear combination
+\[u = c_1v_1+c_2v_2+ \hdots +c_mv_m.\]
+Moreover, we also know that $\mathcal{B}$ is linearly independent, so this expression is unique! If we had another expression, then we could do some algebra:
+\begin{align*}
+    u = c_1v_1+\hdots+c_mv_m = d_1v_1+\hdots+d_mv_m \\
+    0 = u-u = (c_1-d_1)v_1+\hdots+(c_m-d_m)v_m
+\end{align*}
+Linear independence tells us that the only solution to a homogenous linear combination is the trivial one, so we have that $c_1=d_1$, $c_2=d_2$, and so on and so forth. The big take away is that if we have a basis for a subspace, then we can use it as a blueprint to get to any vector in the subspace in a unique way.
+
+\blank
+
+Now, let's actually compute some bases. There are many methods out there; I will discuss the \textbf{column method}.
+
+Suppose that $S = \text{span}\{v_1, \hdots, v_n\}$. We know that this is a subspace, and we can produce a basis from the list of vectors describing it by row reduction. The idea is that the echolon form of a matrix tells us about linear independence of the columns of the original matrix. So, to find a basis for $S$, form the matrix $(v_1 \cdots v_n)$ whose columns are the vectors from the original list. Then, put this matrix into echelon form. The columns in the original matrix which correspond to the pivot columns of the echelon form are a basis for $S$!
+
+\begin{example}
+    Suppose $S$ is the subspace spanned by the vectors
+    \[\begin{pmatrix}
+        1\\
+        0\\
+        1
+    \end{pmatrix}, \begin{pmatrix}
+        3\\
+        4\\
+        5
+    \end{pmatrix}, \begin{pmatrix}
+        7\\
+        4\\
+        9
+    \end{pmatrix}.\]
+    The column method tells us to row reduce the associated matrix. Let's do it!
+    \[\begin{pmatrix}
+        1&3&7\\
+        0&4&4\\
+        1&5&9
+    \end{pmatrix} \to \begin{pmatrix}
+        1&3&7\\
+        0&4&4\\
+        0&2&2
+    \end{pmatrix} \to \begin{pmatrix}
+        1&3&7\\
+        0&4&4\\
+        0&0&0
+    \end{pmatrix}\]
+    The echelon form of the matrix has a pivot in the first two columns; this tells us that the corresponding columns in the original matrix form a matrix for $S$. So, our basis is
+    \[\mathcal{B} = \left\{\begin{pmatrix}
+        1\\
+        0\\
+        1
+    \end{pmatrix}, \begin{pmatrix}
+        3\\
+        4\\
+        5
+    \end{pmatrix}\right\}\]
+    Another interpretation from the echelon form is that, since there is a free variable, our original vectors must have been linearly dependent.
+\end{example}
+
+\textbf{Warning:} a basis for a subspace is not unique. What I mean here is that for any subspace, there are infinitely many bases we can choose.
+
+\begin{example}
+    Let $S = \R^2$ be the whole $xy$-plane. Then one basis for $\R^2$ is certainly given by $\left\{\begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix}, \begin{pmatrix}
+        0\\
+        1
+    \end{pmatrix}\right\}$. These vectors are linearly independent and span all of $\R^2$, so they are a basis. But we could just as easily choose \textbf{any} two linearly independent in $\R^2$, and they will span all of $\R^2$, so will also be a basis! For instance, $\left\{\begin{pmatrix}
+        1\\
+        1
+    \end{pmatrix}, \begin{pmatrix}
+        9\\
+        2
+    \end{pmatrix}\right\}$ is another basis for $\R^2$.
+\end{example}
+
+There is one takeaway here: any basis for a subspace $S$ is going to have a fixed number of vectors, just as in our example every basis for $\R^2$ has 2 vectors. This leads us to a nice definition.
+
+\blank
+
+Let $S$ be a subspace of $\R^n$. The \textbf{dimension} of $S$ is the size of any basis for $S$. Since we know that any basis has the same size, i.e. the same number of vectors, we know that this is a well-defined notion.
+
+\begin{example}
+    Let's look at some familiar subspaces and see how our intuitive concept of dimension lines up with this definition.
+    \begin{itemize}
+        \item Is $S=\text{span}\{v_1\}$ is the span of a nonzero vector, then we know that geometrically this is a line in $\R^n$ going through the origin. Now, we know that $\{v_1\}$ is a basis for $S$, we know that the dimension of a line is 1.
+        
+        \item If $S = \text{span}\{v_1, v_2\}$ where $v_1$ and $v_2$ are linearly independent, then geometrically this is a plane containing the origin, which we know can see is 2 dimensional.
+        
+        \item We know that a basis for $\R^n$ is given by 
+        \[\left\{\begin{pmatrix}
+            1\\
+            0\\
+            \vdots\\
+            0\\
+            1
+        \end{pmatrix}, \begin{pmatrix}
+            0\\
+            1\\
+            \vdots\\
+            0\\
+            0
+        \end{pmatrix}, \hdots , \begin{pmatrix}
+            0\\
+            0\\
+            \vdots\\
+            1\\
+            0
+        \end{pmatrix}, \begin{pmatrix}
+            0\\
+            0\\
+            \vdots\\
+            0\\
+            1
+        \end{pmatrix}\right\},\]
+        so we know that the dimension of $\R^n$ is $n$.
+    \end{itemize}
+\end{example}
+
+Now, we can ask a lot of new questions. We have just defined a couple of subspaces associated to a matrix or linear transformation, and we can ask what their dimension is.
+
+
+\begin{example}
+    Let 
+    \[
+    S = \text{span}\left\{\begin{pmatrix}
+        -1\\
+        2\\
+        5\\
+        -1\\
+        -4
+    \end{pmatrix}, \begin{pmatrix}
+        3\\
+        -6\\
+        -15\\
+        3\\
+        12
+    \end{pmatrix}, \begin{pmatrix}
+        -3\\
+        8\\
+        19\\
+        -5\\
+        -18
+    \end{pmatrix}, \begin{pmatrix}
+        5\\
+        -3\\
+        -11\\
+        -2\\
+        -1
+    \end{pmatrix}\right\}.\]
+    This is a subspace of $\R^5$, and we can determine its dimension. To do this, we just find a basis for $S$ and count the number of vectors inside of it. In other words, we put the vectors into a matrix and use the column method.
+    \[\begin{pmatrix}
+        -1&3&-3&5\\
+        2&-6&8&-3\\
+        5&-15&19&-11\\
+        -1&3&-5&-2\\
+        -4&12&-18&-1
+    \end{pmatrix} \to \begin{pmatrix}
+        -1&3&-3&5\\
+        0&0&2&7\\
+        0&0&4&14\\
+        0&0&-2&-7\\
+        0&0&-6&-21
+    \end{pmatrix} \to \begin{pmatrix}
+        -1&3&-3&5\\
+        0&0&2&7\\
+        0&0&0&0\\
+        0&0&0&0\\
+        0&0&0&0
+    \end{pmatrix}\]
+    We see that there are pivots in the first and third columns of the echelon form, so the corresponding columns in thr original matrix give a basis for $S$. Thus a basis is given by \[
+    \left\{\begin{pmatrix}
+        -1\\
+        2\\
+        5\\
+        -1\\
+        -4
+    \end{pmatrix}, \begin{pmatrix}
+        -3\\
+        8\\
+        19\\
+        -5\\
+        -18
+    \end{pmatrix}\right\}.\]
+    Since there are two vectors, we know that $\text{dim}(S) = 2$. Notice that if we didn't want an explicit basis, then we could also find out the dimension just by counting the number of pivots in the echelon form.
+\end{example}
+
+Taking the above vectors as the columns of a matrix as we did for the first step of the column method, we really computed the dimension of the image of the matrix. On the flipside, we can ask about the dimension of the kernel of a matrix.
+
+\begin{example}
+    We can find the dimension of the kernel of the matrix \[
+    A = \begin{pmatrix}
+        1&2&1\\
+        2&4&1\\
+        3&6&1
+    \end{pmatrix}.\]
+    First, let's get into echelon form.
+    \[\begin{pmatrix}
+        1&2&1\\
+        2&4&1\\
+        3&6&1
+    \end{pmatrix} \to \begin{pmatrix}
+        1&2&1\\
+        0&0&-1\\
+        0&0&-2
+    \end{pmatrix} \to \begin{pmatrix}
+        1&2&1\\
+        0&0&-1\\
+        0&0&0
+    \end{pmatrix}.\]
+    Just like before, this tells us that the kernel of $A$ (the solution set to $Ax=0$) is given by setting our free variable equal to a free parameter and solving for the pivots. Notice before this that the second row enforces that $x_3=0$. This gives us
+    \[\text{ker}(A) = \left\{\begin{pmatrix}
+        -2t\\
+        t\\
+        0
+    \end{pmatrix} : t \text{ in } \R\right\}\]
+    We can find a basis for $\ker(A)$ by choosing any nonzero value for our free parameter. For example, choosing $t=1$ gives us a basis $\left\{\begin{pmatrix}
+        -2\\
+        1\\
+        0
+    \end{pmatrix}\right\}$. Since this basis has only one vector, the dimension of the kernel is 1. Again, if we didn't want an explicit basis, then we could see this by just counting the number of free variables in the echelon form.
+\end{example}
+
+The previous two examples lead us to some nice observations. Let $A$ be a matrix. Then
+\begin{itemize}
+    \item the dimension of the image of $A$ is the number of \textbf{pivots} in the echelon form of $A$, and
+    \item the dimension of the kernel of $A$ is the number of \textbf{free variables} in the echelon form of $A$.
+\end{itemize}
+The key takeaway here is that you can tell a lot of information about a linear transformation or a matrix by looking at its echelon form. We will talk more about the above two subspaces and their dimensions more in the next section.
+
+
+\section{Row and Column spaces}
+
+\textbook{Section 4.3}
+
+We have talked about subspaces and their dimensions; in particular, given a matrix $A$, we have defined the kernel and image of $A$. There is a big theorem on the horizon on how these two subspaces work together. We need to do some work first.
+\blank
+Let $A$ be an $m \times n$ matrix. Then we can define more subspaces:
+\begin{itemize}
+    \item the \textbf{column space} of $A$, denoted $\text{col}(A)$, is the subspace of $\R^m$ determined by the span of the columns of $A$;
+    \item the \textbf{row space} of $A$, denoted $\text{row}(A)$, is the subspace of $\R^n$ determined by the span of the rows of $A$.
+\end{itemize}
+
+It is useful to give a definition for the column space as a counterpoint to the row space, but this is not a new subspace. The column space of a matrix is the same thing as the image of the matrix, or the range of a matrix if you prefer. However, the row space of a matrix is \textbf{not} the same as the kernel of a matrix, even though they are both subspaces of the domain of $T_A:\R^n \to \R^m$.
+
+\blank
+
+The best way to describe these subspaces, as with any subspace, is by finding a basis. This is not complicated, and basically is just an application of the column method developed last section. Take a matrix $A$, and put it into echelon form. Then:
+\begin{itemize}
+    \item a basis for col($A$) is given by the columns in $A$ corresponding to the pivot columns of echelon($A$);
+    \item a basis for row($A$) is given by the rows in $A$ corresponding to the nonzero rows of echelon($A$).
+\end{itemize}
+Notice that finding a basis for col($A$) is exactly the column method, since the column space is the same as the image. Finding a basis for the row space is not much harder.
+
+\begin{example}
+    Let \[A = \begin{pmatrix}
+        1&-2&7&5\\
+        -2&-1&-9&-7\\
+        1&13&-8&-4
+    \end{pmatrix}\]
+    If we want to find a basis for the rows and column spaces of $A$, then we need to put $A$ into echelon form.
+    \[\begin{pmatrix}
+        1&-2&7&5\\
+        -2&-1&-9&-7\\
+        1&13&-8&-4
+    \end{pmatrix} \to \begin{pmatrix}
+        1&-2&7&5\\
+        0&-5&5&3\\
+        0&15&-15&-9
+    \end{pmatrix} \to \begin{pmatrix}
+        1&-2&7&5\\
+        0&-5&5&3\\
+        0&0&0&0
+    \end{pmatrix}\]
+    We see that there are pivots in the first two columns, so the corresponding columns in $A$ form our basis for col($A$), which is $\mathcal{B} = \left\{\begin{pmatrix}
+        1\\
+        -2\\
+        1
+    \end{pmatrix}, \begin{pmatrix}
+        -2\\
+        -1\\
+        13
+    \end{pmatrix} \right\}$. Similarly, we see that the first two rows are the only nonzero rows, so the corresponding rows in $A$ form a basis for row($A$), which is $\mathcal{B'}=\left\{\begin{pmatrix}
+        1\\
+        -2\\
+        7\\
+        5
+    \end{pmatrix}, \begin{pmatrix}
+        -2\\
+        -1\\
+        -9\\
+        -7
+    \end{pmatrix}\right\}.$
+\end{example}
+
+This example bring up a very important point. By definition, a pivot is the first nonzero entry in a row of a matrix in echelon form. So, if a column has a pivot, then it determines exactly one nonzero row. On the other hand, if a row in an echelon form matrix is nonzero, then the first entry in this row is by definition a pivot. So, every nonzero row determines exactly one pivot. What this tells us is that, though these subspaces are different and possibly live in different $\R^n$'s (in our example, the row space lived in $\R^4$ while the column space lived in $\R^3$), these subspaces must have the same dimension. That is,
+\[\text{dim(col}A)) = \text{dim(row(}A)).\]
+
+While the row space of a matrix is not a key focus of our course, the above fact can be very helpful in making computations. One way to conceptually think about the row space is as follows: the column space of a matrix is the span of its columns, i.e. all the places in the codomain we can get to by applying our matrix to a vector; the row space , which has the same dimension, is like a copy of the column space hidden in the domain. You can check that the matrix is one to one on the row space, meaning that if $v$ and $w$ are in the row space and $Av=Aw$, then in fact $v=w$.
+
+\blank
+
+To get to our big theorem, we need one more quick definition. Given a matrix $A$, we say that:
+\begin{itemize}
+    \item the \textbf{rank} of $A$, denoted rank($A$), is the dimension of the column space of A;
+    \item the \textbf{nullity} of $A$, denoted nullity($A$), is the dimension of the kernel of A.
+\end{itemize}
+These two items, the rank and the nullity, are numbers. The rank is the number of vectors in a basis for the column space, and the nullity is the number of vectors in the kernel. Notice that since we know that the column space and row space have the same dimension, we can also determine rank($A$) by finding the number of vectors in a basis for row($A$).
+
+\begin{example}
+    Consider the matrix
+    \[A = \begin{pmatrix}
+        1&0&0\\
+        2&3&6\\
+        1&2&4
+    \end{pmatrix}.\]
+    We can determine the rank and nullity of this matrix by putting $A$ into echelon form.
+    \[\begin{pmatrix}
+        1&0&0\\
+        2&3&6\\
+        1&2&4
+    \end{pmatrix} \to \begin{pmatrix}
+        1&0&0\\
+        0&3&6\\
+        0&2&4
+    \end{pmatrix} \to \begin{pmatrix}
+        1&0&0\\
+        0&3&6\\
+        0&0&0
+    \end{pmatrix}\]
+    We see that the echelon form of this matrix has 2 pivots and 1 free variable, therefore rank($A$)=2 and nullity($A$)=1. Geometrically, this tells us that the kernel of this matrix is a line, and that the image of this matrix is a plane. Notice as well that $A$ defines a linear transformation $T_A:\R^3 \to \R^3$, and 2+1=rank($A$)+nullity($A$)==3.
+\end{example}
+
+\begin{example}
+    Now, let's look at the matrix
+    \[B = \begin{pmatrix}
+        1&1\\
+        3&0\\
+        2&0
+    \end{pmatrix}.\]
+    Again, we row reduce this matrix to get the relevant information.
+    \[\begin{pmatrix}
+        1&1\\
+        3&0\\
+        2&0
+    \end{pmatrix} \to \begin{pmatrix}
+        1&1\\
+        0&-3\\
+        0&-2
+    \end{pmatrix} \to \begin{pmatrix}
+        1&1\\
+        0&-3\\
+        0&0
+    \end{pmatrix}\]
+    Here we have 2 pivots and no free variables, so rank($B$)=2 and nullity($B$)=0. Geometrically, this tells us that the kernel of $B$ is just the origin (so $B$ is one-to-one!) and the image of $B$ is a plane. Notice as well that $T_B:\R^2 \to \R^3$, and 2+0=rank($B$)+nullity($B$)=2
+\end{example}
+
+The previous two examples are an indication of the relationship that rank and nullity have with each other. This is our big theorem.
+
+\begin{theorem}
+    \textbf{(Rank-Nullity)} Let $T:\R^n \to \R^m$ be a linear trasnformation with associated $(m \times n)$ matrix $A$. Then
+    \[\text{rank}(A)+\text{nullity}(A)=n.\]
+\end{theorem}
+
+\blank 
+
+The idea behind this theorem is straightforwards, in terms of both linear transformations and matrices. Let $A$ be an $(m \times n)$ matrix, thus defining a linear transformation $T_A:\R^n \to \R^m$. This linear transformation $T_A$ has as input $\R^n$, an $n$-dimensional space. Our linear transformation can send vectors in $\R^n$ to either the origin or elsewhere, meaning that a vector is either in the kernel of $T_A$ or not. The vectors in the kernel contribute to the nullity of $A$. The vectors not in the kernel are sent to a nonzero vector in the image, so they contribute to the rank of $A$. What Rank-Nullity is telling us is that the linear transformation $T_A$ \textit{remembers} that its domain is $n$-dimensional, and it has to split these dimensions between the kernel or the image with no overlap, meaning that rank+nullity=$n$.
+
+\blank
+
+In terms of matrices, while less geometric, this fact is simple. To determine the rank and the nullity of $A$, we take $A$ and put it into echelon form. We know that a basis for the column space is given by the columns of $A$ corresponding to the pivot columns of echelon($A$); in other words, rank($A$) is the number of pivots of echelon($A$). We also know that a basis for the kernel is given by choosing our free variables of echelon($A$) accordingly to get linearly independent vectors; in other words, nullity($A$) is the number of free variables of echelon($A$). We have seen that a variable is either a free variable or a pivot, with no overlaps and no omissions, and there are exactly as many variables as the number of columns of $A$, so in fact rank+nullity=$n$.
+
+\blank
+
+One of the many uses for Rank-Nullity is to classify the types of linear transformations between two different Euclidean spaces. For example, let $T:\R^3 \to \R^2$ be any linear transformation with associated matrix $A$. Rank-Nullity tells us that 
+\[\text{rank}(A)+\text{nullity}(A)=3.\]
+There are four possible ways to split this into the rank and the nullity; let's examine them.
+\begin{itemize}
+    \item Suppose that $\text{rank}(A)=0$, meaning that $\text{nullity}(A)=3$. Then the image of $T$ is some 0-dimensional subspace of $\R^2$. There is only one such subspace, and it is the origin. This also means that the kernel of $T$ is all of $\R^3$, since for any vector $v$, we must have that $T(v)=0$. If we were to make a matrix that represents $T$, we would need to specify that the span of the columns of this matrix is the subspace $\left\{\begin{pmatrix}
+        0\\
+        0
+    \end{pmatrix}\right\}$; the only way to do this is if our matrix is
+    \[\begin{pmatrix}
+        0&0&0\\
+        0&0&0
+    \end{pmatrix}.\]
+    This is always true! If your linear transformation has rank 0, then it must be the zero transformation.
+
+    \item Suppose that $\text{rank}(A)=1$, meaning that $\text{nullity}(A)=2$. Then the image of $T$ is some 1-dimensional subspace of $\R^2$; this is a line going through the origin. On the other hand, the kernel of this matrix is 2-dimensional. This is a plane in $\R^3$ containing the origin. If we were to find a matrix that represents a linear transformation like this (of which there are infinitely many!), we would need to be sure that the column vectors all lie on the same line. One example is
+    \[\begin{pmatrix}
+        1&2&3\\
+        1&2&3
+    \end{pmatrix}.
+    \]
+
+    \item Suppose that $\text{rank}(A)=2$, meaning that $\text{nullity}(A)=1$. Then the image of $T$ is some 2-dimensional subspace of $\R^2$. But $\R^2$ is already 2-dimensional, so in fact $T$ must be onto! Therefore every vector $v$ in $\R^2$ can be viewed as $T(w)=v$ for some vector $w$ in $\R^3$. On the other hand, the kernel of this matrix is 1-dimensional. This is a line in $\R^3$ going through the origin. If we were to find a matrix that represents a linear transformation like this, we would need to be sure that the column vectors span all of $\R^2$. One example is
+    \[\begin{pmatrix}
+        1&2&3\\
+        1&0&9
+    \end{pmatrix}\]
+
+    \item Finally, suppose that $\text{rank}(A)=3$, meaning that $\text{nullity}(A)=0$. Then the image of $T$ is some 3-dimensional subspace of $\R^2$. But this already sounds fishy; we know that $\R^2$ is 2-dimensional, and every subspace of $\R^n$ is at most $n$-dimensional, so in fact the above linear transformation cannot exist! Another way to view this is that when $\text{nullity}(A)=0$, it must be that the linear transformation $T$ is one-to-one. This is because the nullity measures the dimension of the kernel, and if the kernel is 0-dimensional, then the only solution to $T(v)=0$ is $v=0$. But we have already seen that we cannot have a one-to-one linear transformation when the codomain has a smaller dimension than the domain, so such a linear transformation is impossible.
+\end{itemize}
+
+
+\section{The Determinant}
+
+\textbook{Section 5.1}
+
+In this section, we will only be using square matrices.
+\blank
+
+The determinant is a complicated and important tool to understanding a linear transformation. At its heart, the determinant is a function that takes the entries of a matrix and produces a scalar value, and this scalar tells us something about the invertibility of our matrix. As its definition can be complicated, we should start with an example which we have already seen.
+\blank
+In $\R^3$, if we have two vectors $u$ and $v$, then we can take their cross product and get a new vector $u \times v$. The geometric interpretation behind the cross product is that $u$ and $v$ determine a plane in $\R^3$, and their cross product is a vector normal to this plane. In particular, if $u$ and $v$ are on the same line (i.e. they are linearly dependent) then the cross product is the zero vector, because there is not a unique plane containing $u$ and $v$. Another nice fact is that the magnitude of the cross product $u \times v$ is equal to the area of the parallelogram determined by $u$ and $v$. Similarly, if $u$ and $v$ are on the same line (i.e. linearly dependent) then the parallelogram they determine is just a line, which has area 0. The method to computing the cross product is algorithmic.
+
+\begin{example}
+    Let $u=\langle1, 0, 1\rangle$ and $v = \langle 1, 2, 1 \rangle$. Then the cross product is 
+    \[u \times v = \left|\begin{array}{ccc}
+        i & j &k\\
+        1 & 0 &1\\
+        1 & 2 & 1
+    \end{array}\right| = i\left|\begin{array}{cc}
+        0 & 1 \\
+        2 & 1
+    \end{array}\right| -j\left|\begin{array}{cc}
+        1 & 1 \\
+        1 & 1
+    \end{array}\right| +k\left|\begin{array}{cc}
+        1 & 0 \\
+        1 & 2
+    \end{array}\right| = \langle -2, 0, 2 \rangle\].
+\end{example}
+
+In fact, this operation of computing the cross product, where we form a 3$\times$3-matrix and do this funky operation \textit{is} the determinant of this matrix. From this point of view, the determinant is a way to take vectors and produce another. However, for our purposes it will be more insightful to find a different viewpoint. The main idea is the following slogan:
+
+\begin{center}
+    \textit{A matrix is invertible if and only if its determinant is nonzero.}
+\end{center}
+
+We will prolong the definition a little longer and explore through some examples.
+
+\begin{example}
+    \begin{itemize}
+        \item A $1 \times 1$-matrix is just a scalar $(a)$. So, a $1 \times 1$-matrix is invertible whenever there is another scalar $a^{-1}$ such that $aa^{-1}=1$, since $(1)$ is the identity matrix here. Every nonzero scalar has a multiplicative inverse, so every $1 \times 1$-matrix but the zero matrix is invertible. For this reason, we define the \textbf{determinant} of a $1 \times 1$-matrix as its only entry.
+
+        \item A $2 \times 2$-matrix is of the form 
+        \[\begin{pmatrix}
+            a&b\\
+            c&d
+        \end{pmatrix}.\]
+        We know by the quick formula for computing the inverse for $2\times 2$-matrices that the inverse of this matrix is given by
+        \[\frac{1}{ad-bc}\begin{pmatrix}
+            d&-b\\
+            -c&a
+        \end{pmatrix}.\]
+        So, an inverse to a $2 \times 2$-matrix exists exactly when this fraction is defined; i.e., we need that $ad-bc \neq 0$. For this reason, we define the \textbf{determinant} of a $2 \times 2$-matrix to be $ad-bc$.
+
+        \item We can play a similar game for $3 \times 3$-matrices. If we want there to exist an inverse matrix, then we should be able to find some relation amongst the coefficients that must not be equal to 0, and we can set this quantity equal to the determinant. Instead of laboriously going through this process, we can jump straight to the punch: it's the cross product! To be precise, if we have a matrix
+        \[A=\begin{pmatrix}
+            a&b&c\\
+            d&e&f\\
+            g&h&i
+        \end{pmatrix},\] then its \textbf{determinant} is given by
+        \[\text{det}(A)=a(ei-fh)-b(di-gf)+c(dh-ge).\]
+        Notice that these quantities in parenthesis are \textit{also} determinants of certain submatrices of $A$. 
+    \end{itemize}
+\end{example}
+
+Now, we will begin to generalize the techniques developed above. We just saw that to take the determinant of a $3 \times 3$-matrix, we had to also take the determinant of 3 $2 \times 2$-submatrices. This will be a recurring theme, so let's fix some notation. For an $n \times n$-matrix $A$, let $M_{i, j}$ be the $(n-1) \times (n-1)$-submatrix of $A$ given by deleting the $i$-th row and $j$-th column of $A$. the determinant $\text{det}(M_{i, j}$ is called the \textbf{minor} of $A$ corresponding to entry $a_{i, j}$.
+
+\begin{example}
+    Let \[A = \begin{pmatrix}
+        4&-1&1&0\\
+        1&7&3&5\\
+        0&-3&-2&1\\
+        2&4&8&-1
+    \end{pmatrix}.\]
+    Then we have a submatrix \[M_{3, 2} = \begin{pmatrix}
+        4&1&0\\
+        1&3&5\\
+        2&8&-1
+    \end{pmatrix},\]
+    and its associated minor is the determinant
+    \[\text{det}(M_{3, 2}) = 4(3(-1)-8(5))-1(1(-1)-2(5))+0(1(8)-2(3))=-161\]
+\end{example}
+
+\blank
+
+We are ready to define the determinant. Let 
+\[A = \begin{pmatrix}
+    a_{11} & a_{12} & \hdots & a_{1n} \\
+    a_{21} & a_{22} & \hdots & a_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{n1} & a_{n2} & \hdots & a_{nn}
+\end{pmatrix}\]
+be a square matrix. Then the \textbf{determinant} of $A$ is 
+\[\text{det}(A) = \sum_{i=1}^n(-1)^{1+i}a_{1i}\text{det}M_{1i} = a_{11}\text{det}M_{11} - a_{12}\text{det}M_{12} + \hdots \pm a_{1n}\text{det}M_{1n}\]
+So, to compute the determinant of a matrix, one must compute determinants of its submatrices. To compute determinants of those submatrices, you must compute determinants of their submatrices, and so on and so forth. A very important fact is that this sum is \textit{alternating}.
+
+\begin{example}
+    Let's compute the determinant of a $4 \times 4$-matrix.
+    Let 
+    \[A = \begin{pmatrix}
+        1&3&0&4\\
+        2&1&0&2\\
+        1&2&-1&0\\
+        0&4&-2&1
+    \end{pmatrix}.\]
+    By our formula, the determinant of this matrix is
+    \[\text{det}(A) = 1\text{det}M_{11}-3\text{det}M_{12}+0\text{det}M_{13}-4\text{det}M_{14}.\]
+    We've peeled back a layer and now have to compute 4 $3 \times 3$-minors of $A$. Actually, we only have to compute 3 of them since the coefficient in from of $\text{det}M_{13}$ is 0. Let's determine the minors we care about.
+    \begin{itemize}
+        \item $\text{det}M_{11} = \text{det}\begin{pmatrix}
+            1&0&2\\
+            2&-1&0\\
+            4&-2&1
+        \end{pmatrix} = 1(-1(1)-0(-2))-0(2(1)-4(0))+2(2(-2)-4(-1)) = -1$
+        \item $\text{det}M_{12} = \text{det}\begin{pmatrix}
+            2&0&2\\
+            1&-1&0\\
+            0&-2&1
+        \end{pmatrix} = 2(-1(1)-0(-2))-0(1(1)-0(0))+2(1(-2)-(-1)(0)) = -2-4=-6$
+        \item $\text{det}M_{14} = \text{det}\begin{pmatrix}
+            2&1&0\\
+            1&2&-1\\
+            0&4&-2
+        \end{pmatrix} = 2(2(-2)-(-1)(4)) - 1(1(-2)-(-1)(0)) + 0(1(4)-2(0)) = 2$
+    \end{itemize}
+    Our computation of the minors is complete. We can substitute these into our original equation and compute:
+    \[ \text{det}(A) = 1(-1)-3(-6)-4(2) = 9.\]
+    In particular this matrix is invertible since the determinant is nonzero.
+\end{example}
+There are a lot of nice properties we can deduce about the determinant just from our initial definition. For one, if the determinant of our matrix $A$ is 0, then we immediately know that our matrix is not invertible, and this brings about many other consequences: the columns of $A$ are linearly dependent; the kernel of $A$ is nonzero; $A$ is neither one-to-one nor onto, and more. We can also determine when the determinant is equal to 0, for instance if there is ever a row or columns of 0s or there is a repeated row or colummn.
+\blank
+Another nice fact is that if $A$ is a diagonal matrix, then you can (and should) show that the determinant is just the product of the terms on the diagonal. For example, if \[A = \begin{pmatrix}
+    1&0&0&0\\
+    0&2&0&0\\
+    0&0&3&0\\
+    0&0&0&4
+\end{pmatrix},\] then computing the determinant in our normal fashion shows us that
+\begin{align*}
+    \text{det}(A) &= 1 \cdot\text{det}\begin{pmatrix}
+        2&0&0\\
+        0&3&0\\
+        0&0&4
+    \end{pmatrix} \\
+    &=1\cdot 2 \cdot \text{det}\begin{pmatrix}
+        3&0\\
+        0&4
+    \end{pmatrix} \\
+    &= 1 \cdot 2 \cdot 3 \cdot 4 = 24
+\end{align*}
+
+In fact, this generalizes. When we gave our method for computing the determinant, we broke down our matrix into submatrices and took their determinants. In particular, we chose to choose the submatrices indexed by the first row of our matrix. But this was a choice! It doesn't matter which row or column we expand on; the result is the same regardless. The one thing we need to be careful of is the sign of the position we start in: the following matrix is a good bookeeping device:
+\[\begin{pmatrix}
+    +&-&+&-&\hdots\\
+    -&+&-&+&\hdots\\
+    +&-&+&-&\hdots\\
+    -&+&-&+&\hdots\\
+    \vdots&&&\vdots&\ddots
+\end{pmatrix}\]
+A formula is easily derived from the one we gave earlier; the \textbf{determinant} of $A$ is
+\[\text{det}(A) = \sum_{i=1}^n(-1)^{i+j}a_{ij}\text{det}M_{ij}\]
+This method of finding the determinant is called \textbf{cofactor expansion}.
+This formula holds for any $j$, i.e. any row. Moreover, we can instead range the sum over $j$ instead of $i$, corresponding to cofactor expanding along any column instead of a row. As a consequence of cofactor expansion, we have that the determinant of any triangular matrix, not just diagonal, is the product of terms along the diagonal. But more importantly, cofactor expansion tells us that we have a lot of flexibility in taking the determinant. This is really useful; as we've seen, the determinant is a computationally dense calculation! Anything we can do to make our life easier is worthwhile.
+
+\begin{example}
+    Suppose we have the matrix
+    \[A = \begin{pmatrix}
+        1&1&1&1&1\\
+        2&0&0&2&0\\
+        0&3&0&1&0\\
+        0&0&0&4&1\\
+        0&0&0&0&5
+    \end{pmatrix}\]
+    We could try to take the determinant by cofactor expaning along the first row as usual, but then we would have to calculate 5 $4 \times 4$ determinants in finding the minors of $A$. This is hard! But one thing we can notice is that the bottom row of $A$ only has one nonzero entry. Thus, if we cofactor expand along this row instead, we only have to compute a single $4 \times 4$ determinant! Let's do that.
+    \[\text{det}(A) = (-1)^{(5+5)}5\cdot \text{det}\begin{pmatrix}
+        1&1&1&1\\
+        2&0&0&2\\
+        0&3&0&1\\
+        0&0&0&4
+    \end{pmatrix}\]
+    Remember, the entry $a_{ij}$ in the matrix gets assigned a $(-1)^{i+j}$ if it appears in a cofactor expansion. Now, we have to compute the determinant of this $4 \times 4$-matrix. There are a lot of choices we could make, but one that seems nice is to cofactor expand along the third column; there is only one nonzero entry, and it is just 1.
+    \[\text{det}\begin{pmatrix}
+        1&1&1&1\\
+        2&0&0&2\\
+        0&3&0&1\\
+        0&0&0&4
+    \end{pmatrix} = (-1)^{1+3}1\cdot \text{det}\begin{pmatrix}
+        2&0&2\\
+        0&3&1\\
+        0&0&4
+    \end{pmatrix}\]
+    Now, we're golden! This submatrix is triangular, and its determinant is just the product of the terms along the diagonal. Thus, the determinant of $A$ is
+    \[\text{det}(A) = 5 \cdot 1 \cdot 2 \cdot 3 \cdot 4 = 120\]
+\end{example}
+
+
+\section{Properties of the Determinant}
+
+\textbook{Section 5.2}
+
+We have seen that the determinant is a useful invariant that we can compute to tell us about a matrix's invertibility. We have also seen that its definition is recursive and computationally dense. One way to clean up this process is through \textbf{cofactor expansion}, as we talked about last section. But throughout this whole course we have been performing and understanding row operations on a matrix; how do row operations interact with the determinant? This is the topic of this next section, as well as exploring a few more properties.
+
+\blank
+
+The main idea behind understanding the relationship between the determinant and row operations comes from a theme mentioned in the last section. If a matrix is triangular, then its determinant is the product of its terms along the main diagonal. Well, row-reduction is a method that takes an invertible matrix to a diagonal matrix; so, it is much easier to take the determinant of the RREF of a matrix than the original matrix. If we can remember the steps we take to put a matrix into RREF, and if we can understand how these steps change the determinant accordingly, then 
+\[\textit{we can calculate the determinant of a matrix from its RREF!}\]
+\begin{example}
+    Let's take a small matrix, say 
+    \[A = \begin{pmatrix}
+        2&-1&4\\
+        -6&3&-3\\
+        1&5&0
+    \end{pmatrix}.\]
+    This matrix is small enough so that taking its determinant in the usual manner is not very annoying;
+    \[\text{det}(A) = 2(3(0)-(-3)(5)) - (-1)(-6(0)-(-3)(1)) + 4(-6(5)-3(1)) = 2(15)+3+4(-33) = -99\]
+    Now, let's try to perform row operations on $A$ and compute the determinant at each step to see how it compares.
+    \[\begin{pmatrix}
+        2&-1&4\\
+        -6&3&-3\\
+        1&5&0
+    \end{pmatrix} \to
+    \begin{pmatrix}
+        1&5&0\\
+        -6&3&-3\\
+        2&-1&4
+    \end{pmatrix}\]
+    In this step, we swapped the 1st and 3rd rows of our matrix. Let's compute the determinant and see what happened
+    \[\text{det} = 1(3(4)-(-1)(-3)) - 5(-6(4)-(-3)(2)) = 9-5(-18) = 99\]
+    Notice that this is \textbf{negative} of our original.
+    \[\begin{pmatrix}
+        2&-1&4\\
+        -6&3&-3\\
+        1&5&0
+    \end{pmatrix} \to
+    \begin{pmatrix}
+        2&-1&4\\
+        -2&1&-1\\
+        1&5&0
+    \end{pmatrix}\]
+    In this step, we scaled row 2 by $\frac{1}{3}$, i.e. performed the row operation $R_2 \to \frac{1}{3}R_2$. Let's compute the determinant.
+    \[\text{det} = 2(1(0)-(-1)(5)) - (-1)(-2(0) - (-1)(1)) + 4(-2(5)-1(1)) = -33\]
+    This time, the determinant was $\frac{1}{3}$ as large as the original one. It's easy to see where this happened: each term in parenthesis is $\frac{1}{3}$ as large as it was in the original computation.
+    \[\begin{pmatrix}
+        2&-1&4\\
+        -6&3&-3\\
+        1&5&0
+    \end{pmatrix} \to
+    \begin{pmatrix}
+        2&-1&4\\
+        0&0&9\\
+        0&\frac{11}{5}&-2
+    \end{pmatrix}\]
+    In this step, we performed the row operations $3R_1+R_2 \to R_2$ and $-\frac{1}{2}R_1+R_3 \to R_3$ to clear below the first pivot of the entry. This is an operation that we do must frequently in row-reducing a matrix. Note in particular that \textit{we did not scale the row in which store the operation}. Let's compute this determinant.
+    \[\text{det} = 2(0(-2) - 9(\frac{11}{5}))- (-1)(0(-2)-9(0)) + 4(0 (\frac{11}{5}) - (0)(0)) = -99 = \text{det}(A)\]
+    This operation, the most integral to row operation, \textbf{does not change the determinant!} Let's sum this up in a theorem.
+\end{example}
+
+\begin{theorem}
+    Let $A$ be an $n \times n$-matrix. Then:
+    \begin{itemize}
+        \item swapping two rows of $A$ changes the \textbf{sign} of the determinant;
+        \item scaling a row \textbf{scales} the determinant;
+        \item adding a multiple of another row to a row \textbf{does not change} the determinant.
+    \end{itemize}
+\end{theorem}
+
+This is the huge upshot; to compute the determinant of $A$, we can row reduce $A$ to any echelon form and take the product of the terms along the diagonal. Then, if we keep track of our row operations, we can follow the rules of our theorem and recover the determinant of $A$! Moreover, we can always row reduce by only performing the 1st and 3rd row operations. If we do only these operations to get to echelon form, we only have to remember which rows we swapped. Moreover, this method of computing takes into account when your matrix is not invertible; in its echelon form, it will have a 0 along the main diagonal, so the end result must still be 0.
+
+\begin{example}
+    We can use the above method to find the determinant of the a larger matrix like
+    \[\begin{pmatrix}
+        1&-2&3&-1&4\\
+        3&-6&11&1&5\\
+        -2&4&-9&4&-3\\
+        2&-4&8&1&6\\
+        5&-10&1&0&1
+    \end{pmatrix}.\]
+    Let's just try to put this into echelon form instead of trying to straight up compute. Let's clear below the first pivot:
+    \[\begin{pmatrix}
+        1&-2&3&-1&4\\
+        3&-6&11&1&5\\
+        -2&4&-9&4&-3\\
+        2&-4&8&1&6\\
+        5&-10&1&0&1
+    \end{pmatrix} \to
+    \begin{pmatrix}
+        1&-2& \hdots\\
+        0&0& \hdots\\
+        0&0&\hdots\\
+        0&0&\hdots\\
+        0&0&\hdots
+    \end{pmatrix}\]
+    But now we're golden. We don't even have to compute what happens in columns 3, 4, or 5; there is no pivot in the second column! So, this matrix cannot have linearly independent columns, and so its determinant must be 0. 
+\end{example}
+
+There is a nice property of determinants that we should highlight:
+
+\[\text{det(AB)}=\text{det}(A)\text{det}(B)\]
+
+This \textit{always} holds (so long as the product makes sense). It is worthwhile to compute a few examples to convince yourself of this fact. This also comes with many nice consequences:
+\begin{itemize}
+    \item \text{det}(AB) = \text{det}(A)\text{det}(B) = \text{det}(B)\text{det}(A) = \text{det}(BA). Notice that this always holds, even though usually $AB \neq BA$.
+    \item If $A$ is invertible, then we know that $AA^{-1} = I$. The determinant of the identity matrix is 1, since it is a triangular matrix with a 1 along all its diagonal. We can hit this with the determinant, which tells us that
+    \[ \text{det}(AA^{-1}) = \text{det}(A)\text{det}(A^{-1}) = 1 \implies \text{det}(A^{-1}) = 1/\text{det}(A)\]
+    Thus, the determinant of the inverse is the inverse of the determinant.
+\end{itemize}
+
+As a warning, we note that usually
+\[\text{det}(A+B) \neq \text{det}(A)+\text{det}(B)\]
+It is not hard to see this, and it is also worthwhile to find an example illustrating this fact. The main idea here is that the determinant is a \text{multiplicative} function, hence it works well with matrix multiplication, but that is need not behave well in regards to matrix addition.
+
+
+\section{Eigenvalues and Eigenvectors}
+
+\textbook{Section 6.1}
+
+We now come to a section of the course which unites all those before it. At its core, linear algebra is the study of linear transformations, those functions $T:\R^n \to \R^m$ which can be represented by a matrix. So, we would like to be able to look not only at the algebraic properties of these functions, but also the geometric properties. 
+
+\begin{example}
+    Let $T:\R^2 \to \R^2$ be the linear transformation represented by the matrix 
+    \[\begin{pmatrix}
+        1&1\\
+        2&0
+    \end{pmatrix}\] 
+    A way to understand the geometry of this linear transformation is by where it sends the standard basis vectors, and this is given  by the columns of the matrix. So, 
+    \[T\begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix} = \begin{pmatrix}
+        1\\
+        2
+    \end{pmatrix}, T\begin{pmatrix}
+        0\\
+        1
+    \end{pmatrix} = \begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix}.\]
+    Drawing this out in the coordinate plane is helpful for visualization. Notice that $(1, 0)$ gets sent up to a vector in the first quadrant, and $(0, 1)$ gets flipped onto the x-axis. In particular, every vector determines a subspace (the line spanned by the vector), and both of these vectors is sent outside of this subspace; its image is off of its respective axis. However, take the vector (1, 1) and observe:
+    \[T\begin{pmatrix}
+        1\\
+        1
+    \end{pmatrix} = \begin{pmatrix}
+        1&1\\
+        2&0
+    \end{pmatrix}\begin{pmatrix}
+        1\\
+        1
+    \end{pmatrix} = \begin{pmatrix}
+        2\\
+        2
+    \end{pmatrix} = 2 \begin{pmatrix}
+        1\\
+        1
+    \end{pmatrix}\]
+    When we apply $T$ to this vector, we get scaled by 2; i.e. we are in the same subspace! In fact any vector in this subspace is of the form $(a, a)$ for some scalar $a$, and we can see:
+    \[T\begin{pmatrix}
+        a\\
+        a
+    \end{pmatrix} = \begin{pmatrix}
+        1&1\\
+        2&0
+    \end{pmatrix}\begin{pmatrix}
+        a\\
+        a
+    \end{pmatrix} = \begin{pmatrix}
+        2a\\
+        2a
+    \end{pmatrix} = 2\begin{pmatrix}
+        a\\
+        a
+    \end{pmatrix}
+    \]
+    So \textit{any} vector in the subspace $\text{span}\{(1, 1)\}$ gets scaled by 2 when we apply the transformation $T$. So, in a sense this whole subspace is fixed by the linear transformation, since the image of any vector contained in the subspace will also be. 
+\end{example}
+
+\blank
+
+As it turns out, a lot can be determined from understanding these fixed subspaces and these vectors which are scaled upon applying a linear transformation. Let $A$ be an $n \times n$-matrix. An \textbf{eigenvector} of $A$ is any \textit{nonzero} vector $v$ such that, for some scalar $\lambda$, we have that
+\[Av = \lambda v.\]
+We say that $\lambda$ is the \textbf{eigenvalue} of $A$ corresponding to $v$. Note that even though eigenvectors must be nonzero, it is perfectly acceptable for an eigenvalue to be 0.
+
+\begin{example}
+    Take the matrix $A=\begin{pmatrix}
+        3&5\\
+        4&2
+    \end{pmatrix}.$ We can test whether a vector is an eigenvector of $A$ or not just by applying $A$. For instance,
+    \[\begin{pmatrix}
+        3&5\\
+        4&2
+    \end{pmatrix}
+    \begin{pmatrix}
+        5\\
+        4
+    \end{pmatrix} =  \begin{pmatrix}
+        35\\
+        28
+    \end{pmatrix} = 7 \begin{pmatrix}
+        5\\
+        4
+    \end{pmatrix}\]
+    Since we can pull out the scalar 7, we know that $(5, 4)$ is indeed an eigenvector of $A$, and the associated eigenvalue is 7. However,
+    \[\begin{pmatrix}
+        3&5\\
+        4&2
+    \end{pmatrix}\begin{pmatrix}
+        4\\
+        -1
+    \end{pmatrix} = \begin{pmatrix}
+        7\\
+        14
+    \end{pmatrix}.\]
+    There is no way to scale $(4, -1)$ to $(7, 14)$, i.e. this linear transformation takes $(4, -1)$ outside of the line it determines, so it is not an eigenvector.
+\end{example}
+This guess and check method of determining eigenvectors is not efficient, so there must be a better way to find them. This next theorem is a first step:
+\begin{theorem}
+    If $v$ is an eigenvector of $A$ associated to an eigenvalue $\lambda$, then for any nonzero scalar $c$, we have that $cv$ is an eigenvector of $A$ associated to $\lambda$.
+\end{theorem}
+This is not hard to understand; if $Av = \lambda v$, then $A(cv) = c(Av) = c\lambda v = \lambda(cv)$, so if $v$ is an eigenvector then so is $cv$. This theorem is very useful once we already have an eigenvector. But, we haven't answered an important question:
+\[\textit{How do we find eigenvectors?}\]
+
+We need to follow some mathematical reasoning. Fix some eigenvalue $\lambda$ of $A$. Any eigenvector $v$ associated to $\lambda$ satisfies the equation
+\[Av=\lambda v.\]
+While it may seem silly, it is important to note that we can do the following rewrite: $\lambda v = \lambda I v$, where $I$ is the identity matrix. The importance in this step is that it enables us to perform some matrix arithmetic.
+\[Av = \lambda Iv \implies Av-\lambda Iv = 0 \implies (A-\lambda I)v = 0\]
+To go from the first equation to the second we just subtract $\lambda I v$, and to go the the third equation we use the distributive property. This third equation can be rephrased in better language: if $v$ is an eigenvector of $A$, then $(A-\lambda I)v=0$, i.e. $v$ is in the kernel of the matrix $A-\lambda I$. So, \textbf{the eigenvectors of A associated to $\lambda$ are the vectors in the kernel of the matrix $A-\lambda I$}.
+
+\begin{example}
+    The matrix 
+    \[A = \begin{pmatrix}
+        4&4&-2\\
+        1&4&-1\\
+        3&6&-1
+    \end{pmatrix}\] has eigenvalues $\lambda_1 = 2$ and $\lambda_2 = 3$. We can find the eigenvectors associated to each eigenvalue.
+    \\
+    To find the eigenvectors associated to $\lambda_1=2$, we compute the kernel of the following matrix:
+    \[A -2I= \begin{pmatrix}
+        4&4&-2\\
+        1&4&-1\\
+        3&6&-1
+    \end{pmatrix} - \begin{pmatrix}
+        2&0&0\\
+        0&2&0\\
+        0&0&2
+    \end{pmatrix} = \begin{pmatrix}
+        4-2 & 4 & -2\\
+        1&4-2&-1\\
+        3&6&-1-2
+    \end{pmatrix} = \begin{pmatrix}
+        2&4&-2\\
+        1&2&-1\\
+        3&6&-3
+    \end{pmatrix}\]
+    To find the kernel, we row reduce.
+    \[\begin{pmatrix}
+        2&4&-2\\
+        1&2&-1\\
+        3&6&-3
+    \end{pmatrix} \to \begin{pmatrix}
+        1&2&-1\\
+        0&0&0\\
+        0&0&0
+    \end{pmatrix}\]
+    Thus, the kernel of the matrix is $\{(x, y, z): x=-2y+z\}$, and the eigenvectors of $A$ associated to $2$ are any of the nonzero vectors on this plane.
+    \\
+    To find the eigenvectors associated to $\lambda_2=3$, we run the same game. Let's determine the kernel of $A-3I$:
+    \[A-3I = \begin{pmatrix}
+        1&4&-2\\
+        1&1&-1\\
+        3&6&-4
+    \end{pmatrix} \to \begin{pmatrix}
+        1&4&-2\\
+        0&-3&1\\
+        0&0&0
+    \end{pmatrix}\]
+    If we specify our free variable $z=1$, then we get a representation for the kernel as $\text{span}\{(\frac{2}{3}, \frac{1}{3}, 1)\}$. Any nonzero vector on this line is an eigenvector associated to $3$.
+\end{example}
+
+For an eigenvalue $\lambda$, we call the subspace $\text{ker}(A-\lambda I)$ the \textbf{eigenspace} associated to $\lambda$, and denote it by $E_\lambda$. 
+
+
+This is still only a partial solution to the overall question of determining all this eigen-information.
+\[\textit{How do we find eigenvalues?}\]
+Again, we need to follow some mathematical reasoning. We have seen previously that if $\lambda$ is an eigenvalue of $A$, then we can find the associated eigenvectors by computing the kernel of the matrix $A-\lambda I$. In particular, we know that this kernel is nontrivial, since eigenvectors are by definition nonzero. And, if a matrix has a nontrivial kernel, then it cannot be invertible! Another way to phrase this: \textbf{eigenvalues are the precise values of $\lambda$ such that the matrix $A-\lambda I$ is not invertible.} We developed a tool to test whether or not a matrix is invertible; the determinant. A matrix is not invertible whenever its determinant is 0. So, to find the eigenvalues of a matrix, we must find the scalars $\lambda$ such that $\text{det}(A-\lambda I)=0$.
+
+\begin{example}
+    Let's find the eigenvalues of the matrix 
+    \[A = \begin{pmatrix}
+        3&3\\
+        6&-4
+    \end{pmatrix}.\]
+    To do this, we must compute the determinant of $A-\lambda I$ and set it equal to 0. We can do this:
+    \[\text{det}(A-\lambda I) = \text{det}\begin{pmatrix}
+        3-\lambda&3\\
+        6&-4-\lambda
+    \end{pmatrix} = (3-\lambda)(4-\lambda) - 18 = \lambda^2+\lambda-30=0\]
+    So, we need to find the roots of this polynomial! These roots \textit{are} the eigenvalues of $A$. You can do this in any manner you like; the roots, i.e. the eigenvalues of $A$, are $5$ and $-6$.
+\end{example}
+
+The previous example illustrates the big picture: the eigenvalues of $A$ are the roots of the polynomial $\text{det}(A-\lambda I).$ This polynomial is called the \textbf{characteristic polynomial} of $A$, and is denoted $\chi(A)$. Notice that if $A$ is triangular, then so is $A-\lambda I$. The determinant of a triangular matrix is just the product of the terms along the main diagonal, and in our context this means that the eigenvalues of a triangular matrix are the terms along the main diagonal. In particular, \textbf{if $A$ is a triangular matrix, then the determinant of $A$ is the product of its eigenvalues.}
+
+\begin{example}
+    Let's go through the whole shebang: given the matrix
+    \[A = \begin{pmatrix}
+        2&-1\\
+        -1&2
+    \end{pmatrix},\]
+    we can determine all of the eigenvalues, and then we can determine all of the eigenvectors. Note that each eigenvalue determines a subspace, namely its eigenspace, so the best way to describe the eigenvectors is to \textit{give a basis for each eigenspace}.
+    \\
+    Let's find the eigenvalues first. To do this, we must find the roots of the characteristic polynomial, which is
+    \[\chi(A)=\text{det}(A-\lambda I) = \text{det}\begin{pmatrix}
+        2-\lambda&-1\\
+        -1&2-\lambda
+    \end{pmatrix} = (2-\lambda)^2-1 = (\lambda -1)(\lambda -3)\]
+    So, the eigenvalues of $A$, i.e. the roots of this polynomial, are $\lambda_1=1$ and $\lambda_2=3$.
+    \\
+    Now, let's find a basis for the eigenspace $E_1$. Remember that this is the same as finding all the eigenvalues associated to the eigenvalue $1$. To do this, we compute the kernel of the matrix $(A-1I)$. We do the row operations:
+    \[A-I=\begin{pmatrix}
+        1&-1\\
+        -1&1
+    \end{pmatrix} \to \begin{pmatrix}
+        1&-1\\
+        0&0
+    \end{pmatrix}\]
+    Thus, the kernel is given by $\{(x, y): x-y=0\}$, and a basis for this eigenspace is given by $\{(1, 1)\}$.
+    We can do the same for the eigenvalue 3:
+    \[A-3I = \begin{pmatrix}
+        -1 & -1\\
+        -1&-1
+    \end{pmatrix} = \begin{pmatrix}
+        1&1\\
+        0&0
+    \end{pmatrix}\]
+    Thus, the kernel is given by $\{(x, y): x+y=0\}$, and a basis for this eigenspace is given by $\{(-1, 1)\}$
+    A fun exercise is drawing out what all of this information looks like in the plane.
+\end{example}
+Here are three things to highlight.
+\begin{itemize}
+    \item \textit{If 0 is an eigenvalue of $A$, then $A$ is not invertible.}
+    \\
+    It's not hard to see why this is true. If 0 is an eigenvalue of $A$, then there is some nonzero vector $v$ (since eigenvectors are specifically nonzero) such that $Av=0v=0$. This tells us that there is a nonzero vector in the kernel of $A$, hence $A$ is not one-to-one, and since $A$ is square this implies that $A$ is not invertible.
+    \item \textit{If $A$ is an $n \times n$-matrix, then $A$ has at most $n$ eigenvalues.}
+    \\
+    This too is not hard to see. In forming the characteristic polynomial, we take the determinant of the matrix $A-\lambda I$. We get this polynomial via the terms which involve the $\lambda$'s along the main diagonal, and the term which involves the most is the one which multiplies all of the diagonal terms together. Thus, if $A$ is $n \times n$, then the largest power of $\lambda$ possible in the characteristic polynomial is $n$, and a degree $n$ polynomial has at most $n$ roots, so there are at most $n$ eigenvalues.
+    \\
+    It is very possible that a matrix has \textit{less} than $n$ eigenvalues. The key to seeing this is understanding that there are polynomials which do not have real roots, and trying to make a matrix which has such a polynomial as its characteristic polynomial. For instance, take the matrix 
+    \[A = \begin{pmatrix}
+        0&-1\\
+        1&0
+    \end{pmatrix}.\]
+    The characteristic polynomial of this matrix is $\lambda^2+1$, and this has no real roots, hence there are no eigenvalues. Geometrically, this makes sense: this matrix rotates counter clockwise by $\pi/2$. There are no subspaces which are fixed when we rotate them!
+    \\
+    \item \textit{If the characteristic polynomial of $A$ has the form $\chi(A) = (\lambda-a_1)^{n_1}(\lambda-a_2)^{n_2}\hdots (\lambda-a_m)^{n_m}$, then the dimension of $E_{a_i}$ is at most $n_i$.}
+    \\
+    If $u$ and $v$ are eigenvectors for different eigenvalues, then they must be linearly independent. By this logic, the sum of the dimensions of the eigenspaces of $A$ is at most $n$, since there are at most $n$ linearly independent vectors in $\R^n$. Moreover, we know that the dimension of the eigenspace can surely not be more than the degree of the eigenvalue in the characteristic polynomial. However, the dimension can be \textit{less}. For instance, take the matrix
+    \[A = \begin{pmatrix}
+        1&1\\
+        0&1
+    \end{pmatrix}.\]
+    This is a triangular matrix, so its eigenvalues are the diagonal terms, meaning the only eigenvalue is 2. However, the dimension of the eigenspace is not 2. This eigenspace is the kernel of the matrix
+    \[A-I = \begin{pmatrix}
+        0&1\\
+        0&0
+    \end{pmatrix},\]
+    and the kernel of this matrix is just the y-axis.
+\end{itemize}
+
+
+\section{Diagonalization}
+
+\textbook{Section 6.2}
+
+We saw in the last section that eigenvalues and eigenvectors are really useful. They help us understand the geometry of a linear transformation and can answer questions about invertibility of a matrix. We also know through practice that diagonal matrices make computation much. The determinant of a diagonal matrix is the product of the terms along the diagonal, and the eigenvalues are those terms as well. Another really useful trick is a nice way to compute matrix multiplication:
+\[\begin{pmatrix}
+    a_{11} & 0 & \hdots & 0\\
+    0 & a_{22} & \hdots & 0\\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \hdots & a_{nn}
+\end{pmatrix}\begin{pmatrix}
+    v_1\\
+    v_2\\
+    \vdots \\
+    v_n
+\end{pmatrix} = \begin{pmatrix}
+    a_{11}v_1\\
+    a_{22}v_2\\
+    \vdots \\
+    a_{nn}v_n
+\end{pmatrix}\]
+It's the easiest matrix arithmetic one can ask for. The goal of this section is to find a condition which allows gives us a way to associate a nice diagonal matrix to an arbitrary square matrix $A$.
+\\
+We say that a square matrix $A$ is \textbf{diagonalizable} if there are square matrices $P$ and $D$ where $P$ is invertible, $D$ is diagonal, and $A = PDP^{-1}$. If a matrix is diagonalizable, then we know some more nice things:
+\begin{itemize}
+    \item Since the determinant is multiplicative, we have that
+    \[\text{det}(A) = \text{det}(P)\text{det}(D)\text{det}(P^{-1})\]
+    But we also know that $\text{det}(P^{-1}) = 1/\text{det}(P)$, so in fact $\text{det}(A) = \text{det}(D)$. Thus, the determinant of $A$ is just the product of the diagaonal entries of $D$. Moreover, this tells us that \textbf{the eigenvalues of $A$ are the diagonal entries of $D$!}
+    \item Computing powers of a diagonalizable matrix is much easier:
+    \[A^k = (PDP^{-1})^k = (PDP^{-1}(PDP^{-1}) \hdots (PDP^{-1}) = PD^kP^{-1}\]
+    To compute a power of $A$, we need only compute the powers of the diagonal matrix, then multiply accordingly by $P$ and $P^{-1}$. And remember, raising a diagonal matrix to a power is much much easier:
+    \[\begin{pmatrix}
+        a_{11}&0&\hdots&0\\
+        0&a_{22}&\hdots&0\\
+        \vdots&\vdots&\ddots&\vdots\\
+        0&0&\hdots&a_{nn}
+    \end{pmatrix}^k = \begin{pmatrix}
+        a_{11}^k&0&\hdots&0\\
+        0&a_{22}^k&\hdots&0\\
+        \vdots&\vdots&\ddots&\vdots\\
+        0&0&\hdots&a_{nn}^k
+    \end{pmatrix}\]
+    Raising a diagonal matrix to a power just raises the diagonal entries to that power!
+\end{itemize}
+
+There is a nice way to diagonalize a matrix. Here is the method. Let $A$ be an $n \times n$-matrix with $n$-linearly independent eigenvectors $\{v_1, \hdots, v_n\}$ associated to $n$ eigenvalues $\{\lambda_1, \hdots, \lambda_n\}$ (it is okay to have repeated eigenvalues). Form the following matrices:
+\[P = \begin{pmatrix}
+        \vdots & & \vdots\\
+        v_1 & \hdots & v_n\\
+        \vdots & & \vdots
+    \end{pmatrix}, 
+    D = \begin{pmatrix}
+        \lambda_1 & 0 & \hdots & 0\\
+        0 & \lambda_2 & \hdots & 0\\
+        \vdots & \vdots & \ddots & \vdots \\
+        0 & 0 & \hdots & \lambda_n
+    \end{pmatrix}
+\]
+Note that the matrix $P$ must be invertible since we assumed the vectors $\{v_1, \hdots, v_n\}$ were linearly independent. Then, we have that $A=PDP^{-1}$. So, the data from the eigenvalues and eigenvectors can give us a diagonalization of $A$. 
+
+It is not hard to see why this is true, either. For each eigenvector $v_i$, we know that $Av_i = \lambda_iv_i$ since $\lambda_i$ is the associated eigenvalue. We can make some slick computations now, knowing how multiplication with a diagonal matrix works:
+\[AP = A\begin{pmatrix}
+        \vdots & & \vdots\\
+        v_1 & \hdots & v_n\\
+        \vdots & & \vdots
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \vdots & & \vdots\\
+        Av_1 & \hdots & Av_n\\
+        \vdots & & \vdots
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \vdots & & \vdots\\
+        \lambda_1 v_1 & \hdots & \lambda_n v_n\\
+        \vdots & & \vdots
+    \end{pmatrix}
+\]
+\[PD = \begin{pmatrix}
+        \vdots & & \vdots\\
+        v_1 & \hdots & v_n\\
+        \vdots & & \vdots
+    \end{pmatrix} \begin{pmatrix}
+        \lambda_1 & 0 & \hdots & 0\\
+        0 & \lambda_2 & \hdots & 0\\
+        \vdots & \vdots & \ddots & \vdots \\
+        0 & 0 & \hdots & \lambda_n
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \vdots & & \vdots\\
+        \lambda_1 v_1 & \hdots & \lambda_nv_n\\
+        \vdots & & \vdots
+    \end{pmatrix}
+\]
+Just by brute computation, we see that $AP = PD$. Then, jsut by right multiplying by $P^{-1}$, we get that $APP^{-1}=A= PDP^{-1}$ as claimed. One important thing to notice is that \textbf{not all matrices are diagonalizable.} A very important assumption was that the matrix had $n$ linearly independent eigenvectors, and this is surely not always the case.
+
+\begin{example}
+    Let's try to diagonalize the matrix
+    \[A = \begin{pmatrix}
+        3&1\\
+        -2&0
+    \end{pmatrix}.\]
+    First, let's find the eigenvalues.
+    \[\text{det}(A-\lambda I) = \text{det}\begin{pmatrix}
+        3-\lambda&1\\
+        -2&-\lambda
+    \end{pmatrix} = (3-\lambda)(-\lambda) - (1)(-2) = (\lambda-2)(\lambda-1)\]
+    Thus, the eigenvalues of $A$ are 1 and 2. In particular, we know immediately that $A$ is diagonalizable: if $A$ is an $n \times n$-matrix and has $n$ distinct eigenvalues, then it must have $n$ linearly independent eigenvectors and hence must be diagonalizable. Now, let's find some eigevectors associated to these eigenvalues.
+    For the eigenvalue 1, we must compute the kernel of $A-I$.
+    \[A-I = \begin{pmatrix}
+        2&1\\
+        -2&-1
+    \end{pmatrix} \to \begin{pmatrix}
+        2&1\\
+        0&0
+    \end{pmatrix}\]
+    So, the kernel is $\{(x, y): 2x+y=0\}$, and a nonzero eigenvector is $(1, -2)$. For the eigenvalue $2$, we must compute the kernel of $A-2I$.
+    \[A-2I = \begin{pmatrix}
+        1&1\\
+        -2&-2
+    \end{pmatrix} \to \begin{pmatrix}
+        1&1\\
+        0&0
+    \end{pmatrix}\]
+    So, the kernel is $\{(x, y): x+y=0\}$, and a nonzero eigenvector is $(1, -1)$.
+    To write our diagonalization, we form our matrices. To compute $P^{-1}$, we will use the quick formula for $2 \times 2$-matrices.
+    \[D = \begin{pmatrix}
+        1&0\\
+        0&2
+    \end{pmatrix}, P = \begin{pmatrix}
+        1&1\\
+        -2&-1
+    \end{pmatrix}, P^{-1} = \frac{1}{-1-(-2)}\begin{pmatrix}
+        -1&-1\\
+        2&1
+    \end{pmatrix} = \begin{pmatrix}
+        -1&-1\\
+        2&1
+    \end{pmatrix}\]
+    Thus, our diagonalization $A=PDP^{-1}$ is
+    \[\begin{pmatrix}
+        3&1\\
+        -2&0
+    \end{pmatrix} = \begin{pmatrix}
+        1&1\\
+        -2&-1
+    \end{pmatrix} \begin{pmatrix}
+        1&0\\
+        0&2
+    \end{pmatrix} \begin{pmatrix}
+        -1&-1\\
+        2&1
+    \end{pmatrix}\]
+    An easy way to check that this worked: just multiply the matrices together.
+\end{example}
+
+Notice that we can also work in reverse: if we want to construct a matrix with eigenvalues $\lambda_1, \hdots, \lambda_n$ and associated eigenvectors $v_1, \hdots, v_n$, then we can form the matrices $P$, $D$, and $P^{-1}$ as prescribed in the method for diagonalization. The product $PDP^{-1}$ will be the desired matrix!
+
+\end{document}

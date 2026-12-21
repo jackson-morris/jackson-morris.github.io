@@ -1,0 +1,15 @@
+\contentsline {section}{\tocsection {}{1}{Lines and Linear Equations}}{1}{section.1}%
+\contentsline {section}{\tocsection {}{2}{Linear Systems and Matrices}}{6}{section.2}%
+\contentsline {section}{\tocsection {}{3}{Vectors}}{9}{section.3}%
+\contentsline {section}{\tocsection {}{4}{Span}}{11}{section.4}%
+\contentsline {section}{\tocsection {}{5}{Linear Independence}}{16}{section.5}%
+\contentsline {section}{\tocsection {}{6}{Linear Transformations}}{20}{section.6}%
+\contentsline {section}{\tocsection {}{7}{Matrix Algebra}}{24}{section.7}%
+\contentsline {section}{\tocsection {}{8}{Inverses}}{28}{section.8}%
+\contentsline {section}{\tocsection {}{9}{Subspaces}}{31}{section.9}%
+\contentsline {section}{\tocsection {}{10}{Basis and Dimension}}{33}{section.10}%
+\contentsline {section}{\tocsection {}{11}{Row and Column spaces}}{37}{section.11}%
+\contentsline {section}{\tocsection {}{12}{The Determinant}}{40}{section.12}%
+\contentsline {section}{\tocsection {}{13}{Properties of the Determinant}}{45}{section.13}%
+\contentsline {section}{\tocsection {}{14}{Eigenvalues and Eigenvectors}}{47}{section.14}%
+\contentsline {section}{\tocsection {}{15}{Diagonalization}}{52}{section.15}%

@@ -16,7 +16,7 @@ I am a postdoc at Vanderbilt University. In fall 2026, I was a postdoc at [SLMat
 
 My [research interests](research.md) are in motivic and chromatic homotopy theory. I am generally interested in periodicity in all flavors of stable homotopy theory.
 
-[Here is my CV](/files/CV.pdf) (updated November 2026). I can be contacted at jacksonmorris1999 at gmail dot com.
+[Here is my CV](/files/CV.pdf) (updated December 2026). I can be contacted at jacksonmorris1999 at gmail dot com.
 
 </div>
 </div>

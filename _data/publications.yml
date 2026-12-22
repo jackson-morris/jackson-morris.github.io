@@ -72,8 +72,8 @@
   links:
     - label: arXiv:2509.19542
       url: https://arxiv.org/abs/2509.19542
-    - label: User's Guide
-      url: https://jackson-morris.github.io/guides/bpgl1cooperations
+    # - label: User's Guide
+    #   url: https://jackson-morris.github.io/guides/bpgl1cooperations
   abstract: >-
     We construct spectrum-level splittings of $\mathrm{BPGL}\langle 1 \rangle \wedge \mathrm{BPGL}\langle 1 \rangle$ at all primes $p$, where $\mathrm{BPGL}\langle 1 \rangle$ is the first truncated motivic Brown--Peterson spectrum. Classically, $\mathrm{BP}\langle 1 \rangle \wedge \mathrm{BP}\langle 1 \rangle$ was first described by Kane and Mahowald in terms of Brown-Gitler spectra. This splitting was subsequently reinterpreted by Lellman and Davis-Gitler-Mahowald in terms of Adams covers. In this paper, we give motivic lifts of these splittings in terms of Adams covers, over the base fields $\mathbb{C}$,$\mathbb{R}$, and $\mathbb{F}_q$, where $\mathrm{char}(\mathbb{F}_q) \neq p$. As an application, we compute the $\mathrm{E}_1$-page of the $\mathrm{BPGL}\langle 1 \rangle$-based Adams spectral sequence as a module over $\mathrm{BPGL}\langle 1 \rangle$, both in homotopy and in terms of motivic spectra. We also record analogous splittings for $\mathrm{BPGL}\langle 0 \rangle \wedge \mathrm{BPGL}\langle 0 \rangle$.
 
@@ -88,8 +88,8 @@
   links:
     - label: arXiv:2509.02786
       url: https://arxiv.org/abs/2509.02786
-    - label: User's Guide
-      url: https://jackson-morris.github.io/guides/finitekqcooperations
+    # - label: User's Guide
+    #   url: https://jackson-morris.github.io/guides/finitekqcooperations
   abstract: >-
     We compute the ring of cooperations for the very effective hermitian K-theory over all finite fields $\mathbb{F}_q$ where $\mathrm{char}(\mathbb{F}_q)\neq 2$. To do this, we use the motivic Adams spectral sequence and show that all differentials are determined by the integral motivic cohomology of $\mathbb{F}_q$. As an application, we compute the $\mathrm{E}_1$-page of the $\mathrm{kq}$-resolution.
 
@@ -105,8 +105,8 @@
   links:
     - label: arXiv:2506.16672
       url: https://arxiv.org/abs/2506.16672
-    - label: User's Guide
-      url: https://jackson-morris.github.io/guides/realkqcooperations
+    # - label: User's Guide
+    #   url: https://jackson-morris.github.io/guides/realkqcooperations
   abstract: >-
     Let $\mathrm{kq}$ denote the very effective cover of the motivic hermitian K-theory spectrum. We analyze the ring of cooperations for $\mathrm{kq}$ in the stable motivic homotopy category $\mathrm{SH}(\mathbb{R})$, giving a full description in terms of Brown–Gitler comodules. To do this, we decompose the $\mathrm{E}_2$-page of the motivic Adams spectral sequence and show that it must collapse. The description of the $\mathrm{E}_2$-page is accomplished by a series of algebraic Atiyah–Hirzebruch spectral sequences which converge to the summands of the $\mathrm{E}_2$-page. Along the way, we prove a splitting result for the very effective symplectic K-theory $\mathrm{ksp}$ over any base field of characteristic not two.
 
